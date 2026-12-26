@@ -1,0 +1,118 @@
+/* 〈3차 하청 공략팀, 무사고 0일째〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴'). 2026-12-26 리뉴얼 판.
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향(공개준비 5.12): 12월 새벽 공단. 콘크리트 회색 바탕, 바랜 남색 글, 안전 연두와 경고 주황 강조, 현수막의 굵은 고딕.
+   디테일: 상자 머리의 안전 테이프, 절 머리 앞의 작은 경광등, 이용 안내 머리는 현장 화이트보드, 입장은 안전 게이트 차단기.
+   대비: 글 #1f2633/바탕 #e7e6e1 12.6:1, 흐린 글 #555c6a/바탕 5.6:1, 주황 #9a4512/바탕 5.2:1, 연두 #4f6a12/바탕 4.9:1,
+   흰 글/주황 6.5:1, 밝은 글 #ecebe6/어두운 판 #1c2230 13.8:1. */
+:root{
+  --bg:#e7e6e1; --panel:#f4f3ef; --panel2:#d9d8d2; --line:rgba(31,38,51,.2);
+  --text:#1f2633; --muted:#555c6a; --accent:#9a4512; --accent-ink:#fff; --accent2:#4f6a12;
+  --paper:#f7f6f2;
+  --font-head:"Black Han Sans","Gothic A1","Noto Sans KR",sans-serif;
+  --font-label:"Gothic A1","Noto Sans KR",sans-serif;
+  --label-case:uppercase; --label-track:.12em;
+  --radius:3px; --btn-radius:3px; --chip-radius:3px;
+  --frame:1px solid rgba(31,38,51,.28);
+  /* 콘크리트결: 거친 점과 거푸집 이음선 */
+  --bg-art:repeating-linear-gradient(0deg,rgba(31,38,51,.035) 0 1px,transparent 1px 96px),
+           radial-gradient(ellipse at 90% -10%,rgba(122,154,42,.16),transparent 55%);
+  --head-mark:"";
+  --tape:repeating-linear-gradient(-45deg,#e3b21c 0 12px,#1f2633 12px 24px);
+}
+body{font-size:16.5px;text-align:justify}
+h3,.brand,.hero .one,.sec-head h2,.strip b,.pcard .nm b,.pm h3,.enter h2,footer.foot .last{font-weight:700}
+.sec-head h2{font-family:var(--font-head);font-weight:400;font-size:clamp(2.1rem,3.8vw,2.9rem);letter-spacing:-.01em}
+.sec-head .idx::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.55rem;vertical-align:-1px;border-radius:50% 50% 2px 2px;background:radial-gradient(circle at 50% 35%,#ffb067,#c4621a 70%);box-shadow:0 0 0 2px rgba(196,98,26,.18)}
+.sec-head .dot{color:var(--accent2)}
+
+/* 머리 띠 */
+.hub{background:rgba(244,243,239,.9)}
+.topbar{border-bottom:4px solid transparent;border-image:var(--tape) 4}
+
+/* 제목 */
+.hero .title,.hero .one{text-align:left}
+.hero .title{margin:.6rem 0 1rem;font-family:var(--font-head);font-weight:400;line-height:1.12;font-size:clamp(2.4rem,5.6vw,4.1rem);color:var(--text);text-wrap:balance}
+.hero .title em{font-style:normal;color:var(--accent)}
+.hero .title.has-logo .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .title .logo{display:block;width:min(100%,34rem);height:auto;margin:.2rem 0 .4rem}
+.hero .one{font-family:var(--font-head);font-weight:400;font-size:1.35rem}
+.hero .narr{font-size:.95rem;color:var(--muted);border-left:3px solid var(--accent2);padding-left:.8rem;margin:.2rem 0 1rem}
+.hero figcaption{background:linear-gradient(transparent,rgba(20,24,34,.86))}
+.hero figcaption b{color:#fff;font-family:var(--font-head);font-weight:400;font-size:1.2rem}.hero figcaption span{color:#e3e2dc}
+.strip b{font-family:var(--font-head);font-weight:400;color:var(--accent)}
+
+/* 상자: 머리에 안전 테이프 */
+.box{background:var(--paper);position:relative;border-top:0}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--tape);border-radius:var(--radius) var(--radius) 0 0;opacity:.9}
+.box.tape{padding-top:1.4rem}
+.callout{border-left-color:var(--accent2)}
+.fac .k{color:var(--fc)}
+.fac::before{background:var(--fc);opacity:1}
+.fac .ft{margin:-.2rem 0 .4rem;font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+.fac p{margin:0}
+.fac .more{margin-top:auto;padding-top:.6rem;font-size:.82rem}
+.fac .em{display:none}
+.board{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
+.board li{background:var(--panel);border-left:3px solid var(--line);padding:.5rem .8rem}
+.board li:first-child{border-left-color:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{text-align:left;font-weight:700;width:6.5em;vertical-align:top;padding:.6rem .8rem .6rem 0;border-top:1px solid var(--line);color:var(--accent2)}
+.tbl td{padding:.6rem 0;border-top:1px solid var(--line)}
+
+/* 거르기·장소 탭 */
+.filters button{background:var(--panel)}
+.filters button[aria-pressed=true]{background:var(--text);color:#fff;border-color:var(--text)}
+.ptabs button{background:var(--panel)}
+.ptabs button[aria-selected=true]{background:var(--text);color:#fff;border-color:var(--text)}
+.ptabs button[aria-selected=true] small{color:#c9d79a}
+.who{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.who button{min-height:36px;padding:0 .75rem;border:1px solid var(--line);border-radius:var(--chip-radius);background:var(--panel);cursor:pointer;font-size:.86rem}
+.who button:hover{border-color:var(--accent);color:var(--accent)}
+.place{grid-template-columns:1fr}
+.place .area{color:var(--accent2)}
+
+/* 인물 카드 */
+.pcard .ph img,.pm .pic img{background:var(--panel2)}
+.pcard .tag{color:var(--tc,var(--accent2))}
+.pm .x{background:var(--panel);color:var(--text)}
+dialog.pm::backdrop{background:rgba(20,24,34,.75)}
+
+/* 이용 안내 머리: 현장 화이트보드 */
+.manual>header{align-self:start;background:#fbfbf9;border:3px solid #9aa0a8;border-radius:4px;padding:1rem 1.1rem 1.1rem;box-shadow:inset 0 0 0 1px #fff,2px 3px 0 rgba(31,38,51,.12)}
+.manual>header .n{color:var(--accent2);font-family:var(--font-head);font-weight:400}
+.manual>header h3{font-family:var(--font-head);font-weight:400}
+
+/* 상태창 보기·답 보기: 밤 사무실 */
+.code{background:#1c2230;color:#ecebe6;border-color:#1c2230}
+.stat code{font-family:ui-monospace,"D2Coding",monospace;font-size:.84rem;color:var(--accent)}
+.ladder li{background:var(--paper)}
+.ladder-arrow{color:var(--muted)}
+.reply{background:#1c2230;color:#ecebe6;border-radius:4px;padding:1rem 1.2rem}
+.reply p{margin:0 0 .7rem}.reply p:last-child{margin:0}
+.reply em{color:#d9d8d2}.reply b{color:#c9d79a}
+.role-card .body{padding-top:.4rem}
+.enter{background:linear-gradient(var(--panel2),var(--bg));border-color:rgba(31,38,51,.3)}
+.enter h2{font-family:var(--font-head);font-weight:400}
+footer.foot .last{font-family:var(--font-head);font-weight:400}
+
+/* 입장 화면: 새벽 공단의 안전 게이트 */
+body.gated{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;
+  background:radial-gradient(ellipse at 50% 0%,#3a4a66,transparent 60%),linear-gradient(#141a26,#252b36 70%,#3a3a38)}
+.gate[hidden]{display:none}
+.gate-site{position:relative;width:min(100%,32rem);text-align:center;transition:opacity .8s ease .3s}
+.gate .banner{background:#fff;color:#1f2633;border:4px solid #1f2633;padding:.9rem 1rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.gate .banner small{display:block;font-size:.9rem;font-weight:700;letter-spacing:.02em}
+.gate .banner b{display:block;font-family:var(--font-head);font-weight:400;font-size:clamp(2.4rem,9vw,3.4rem);line-height:1.1;color:#1f4fa0}
+.gate .wb{display:inline-block;margin:1.1rem 0 1.6rem;background:#fbfbf9;border:4px solid #9aa0a8;padding:.5rem 1.2rem .6rem;transform:rotate(-1.5deg);color:#111;font-family:var(--font-head)}
+.gate .wb small{display:block;font-family:var(--font-label);font-size:.8rem;color:#555c6a}
+.gate .wb b{font-weight:400;font-size:1.6rem}
+.gate .wb .zero{display:inline-block;padding:0 .1em;border-radius:50%;box-shadow:0 0 0 3px rgba(120,120,120,.28),0 0 6px 4px rgba(150,150,150,.25)}
+.gate .bar{height:18px;margin:0 auto 1.4rem;width:100%;background:repeating-linear-gradient(90deg,#e3b21c 0 26px,#1f2633 26px 52px);border:2px solid #111;border-radius:9px;transform-origin:0 50%;transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.gate .go{min-height:52px;padding:0 1.8rem;border:2px solid #c4621a;border-radius:var(--btn-radius);background:#c4621a;color:#fff;font-family:var(--font-head);font-size:1.3rem;cursor:pointer}
+.gate .go:hover,.gate .go:focus-visible{background:#a8501a}
+.gate .fine{margin:1rem 0 0;font-size:.78rem;color:#b8bcc4}
+.gate.open .bar{transform:rotate(-80deg)}
+.gate.open .gate-site{opacity:0}
+@media (prefers-reduced-motion:reduce){.gate .bar,.gate-site{transition:opacity .2s}.gate.open .bar{transform:none}}
+.role-card p,.fac p,.board li,.stat dd{text-align:left}

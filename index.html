@@ -1,154 +1,273 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3차 하청 공략팀, 사장님도 좀 쉬세요</title>
-<meta name="description" content="지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요. 던전이 생긴 지금 한국, 하청 사슬 맨 아래의 여성향 헌터 오피스 로맨스.">
-<meta property="og:title" content="3차 하청 공략팀, 사장님도 좀 쉬세요">
-<meta property="og:description" content="지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요. 던전이 생긴 지금 한국, 하청 사슬 맨 아래의 여성향 헌터 오피스 로맨스.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://quinnlee2001.github.io/subcontract/">
-<meta property="og:image" content="https://quinnlee2001.github.io/subcontract/images/og.jpg">
-<style>
-:root{--bg:#1c1f26;--paper:#262a33;--ink:#ecebe6;--dim:#a6a9b1;--safe:#e3b341;--safe-d:#b48a24;--green:#8fbf6a;--sky:#9fc2dd;--line:#363b46}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg) linear-gradient(180deg,#2b2a3a 0,#1c1f26 340px);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.75;word-break:keep-all}
-a{color:var(--safe)}
-#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#15171c;transition:opacity .9s}
-#gate.gone{opacity:0;pointer-events:none}
-.board{position:relative;width:min(380px,86vw);padding:1.6rem 1.2rem 2.4rem;background:#f2f2ee;color:#22252b;border:8px solid #9aa0a8;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.6);text-align:center}
-.board .stripe{height:10px;margin:-1.6rem -1.2rem 1.2rem;background:repeating-linear-gradient(-45deg,#d9a92f 0 14px,#2a2a2a 14px 28px)}
-.board .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #c9ccd1;padding:.45rem .2rem;font-size:1.05rem}
-.board .row b{font-size:1.6rem;color:#b13a2e;font-family:"Nanum Pen Script","Gaegu",cursive,sans-serif}
-.board .row i{font-style:normal;color:#9aa0a8}
-.note{position:absolute;right:-1.4rem;top:66%;width:9.5rem;padding:.7rem .6rem;background:#f5dc6b;color:#3a3420;font-size:.98rem;line-height:1.4;transform:rotate(5deg);box-shadow:2px 4px 8px rgba(0,0,0,.35);transition:transform 1.1s ease-in,opacity 1.1s}
-.fall .note{transform:translate(-30%,120vh) rotate(-30deg);opacity:0}
-.under{margin-top:1rem;font-size:.85rem;color:#6b7078;opacity:0;transition:opacity .8s .6s}
-.fall .under{opacity:1}
-#open{position:absolute;bottom:-4.4rem;left:50%;transform:translateX(-50%);min-height:44px;padding:0 1.6rem;border:1px solid var(--safe);border-radius:6px;background:transparent;color:var(--safe);font:inherit;font-size:1rem;cursor:pointer;white-space:nowrap}
-#open:hover,#open:focus-visible{background:var(--safe);color:var(--bg)}
-header{position:relative;padding:3.8rem 1rem 2rem;text-align:center}
-.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--safe);background:rgba(28,31,38,.6)}
-.hub svg{width:17px;height:20px;flex:none}
-.hub:hover,.hub:focus-visible{color:var(--bg);background:var(--safe)}
-.sign{color:var(--dim);letter-spacing:.25em;font-size:.85rem}
-h1{font-size:clamp(1.6rem,5.4vw,2.7rem);margin:.4rem 0;color:var(--ink);letter-spacing:.02em}
-h1 small{display:block;font-size:.62em;color:var(--safe);margin-top:.2rem}
-.tag{font-size:1.12rem}
-.nums{color:var(--dim);font-size:.9rem}
-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .9rem;padding:.55rem .8rem;background:rgba(28,31,38,.94);border-top:3px solid var(--safe);border-bottom:1px solid var(--line);font-size:.95rem}
-nav a{text-decoration:none;color:var(--ink);padding:.25rem 0}
-nav a:hover{color:var(--safe)}
-.play{display:inline-flex;align-items:center;min-height:40px;padding:0 1rem;border:1px solid var(--safe);border-radius:6px;color:var(--bg);background:var(--safe);text-decoration:none}
-.play.off{background:transparent;color:var(--dim);border-color:var(--dim);cursor:default}
-main{max-width:920px;margin:0 auto;padding:0 1.1rem 3rem}
-section{padding:2.4rem 0 .6rem;border-bottom:1px solid var(--line)}
-h2{color:var(--safe);font-size:1.4rem;letter-spacing:.04em;margin:0 0 1rem}
-h2::before{content:"";display:inline-block;width:.9rem;height:.9rem;margin-right:.5rem;background:repeating-linear-gradient(-45deg,var(--safe) 0 4px,#2a2a2a 4px 8px);vertical-align:-.05rem}
-h3{margin:1.4rem 0 .2rem}
-.fdesc{color:var(--dim);margin:.1rem 0 .8rem;font-size:.92rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
-.person{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--green);padding:.8rem .9rem}
-.pimg{display:block;width:calc(100% + 1.8rem);height:auto;margin:-.8rem -.9rem .7rem;aspect-ratio:912/624;object-fit:cover}
-.pname{font-size:1.1rem;font-weight:700}.age{color:var(--dim);font-size:.85rem;margin-left:.45rem;font-weight:400}
-.roman{color:var(--dim);font-size:.72rem;letter-spacing:.14em}
-.role{font-size:.9rem;margin:.2rem 0}
-.q{margin:.4rem 0;color:#d8d6cf;font-size:.93rem}
-.love{display:inline-block;font-size:.75rem;color:var(--safe);border:1px solid rgba(227,179,65,.55);border-radius:3px;padding:0 .4rem}
-ul.places{list-style:none;padding:0;display:grid;gap:.7rem}.places li{border-left:3px solid var(--line);padding-left:.8rem}
-.form{background:#f2f2ee;color:#22252b;padding:1rem 1.2rem;font-family:"D2Coding","Courier New",monospace;font-size:.92rem;white-space:pre-line;border-left:6px solid var(--safe);max-width:520px}
-table{border-collapse:collapse;width:100%;font-size:.93rem}
-td,th{border-bottom:1px solid var(--line);padding:.45rem .4rem;vertical-align:top}
-th{color:var(--safe);text-align:left;white-space:nowrap}
-ul.ladder{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:1rem 0}
-ul.ladder li{display:flex;flex-direction:column;align-items:center;min-width:3.6rem;padding:.4rem .2rem;background:var(--paper);border:1px solid var(--line)}
-.em{font-size:1.5rem}.lb{font-size:.8rem;color:var(--dim)}
-.key{font-size:.9rem;color:var(--dim)}
-.enter{text-align:center;padding:2.6rem 0}
-.enter .play{min-height:52px;font-size:1.1rem;padding:0 2rem}
-footer{text-align:center;color:var(--dim);font-size:.85rem;padding:2rem 1rem}
-footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--safe)}
-@media (max-width:420px){.note{right:-.2rem;width:8rem;font-size:.9rem}}
-main section{scroll-margin-top:4.2rem}
-@media (max-width:640px){main section{scroll-margin-top:8.6rem}}
-body{text-align:justify}
-</style></head><body>
-<div id="gate"><div class="board" id="board"><div class="stripe"></div>
-<div class="row"><span>무사고</span><b>0</b><i>일째</i></div>
-<div class="row"><span>사장 휴무일</span><b>&nbsp;</b><i>일</i></div>
-<div class="row"><span>다음 현장일</span><b>2</b><i>일째</i></div>
-<div class="note">사장님도<br>좀 쉬세요<br><small>― 누가 붙였는지 모름</small></div>
-<p class="under">쪽지 뒤에 적힌 글씨: 내일 아침 함바집 7시</p>
-<button id="open" type="button">쪽지 떼기</button></div></div>
-<header><a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
-<div class="sign">가온산업단지 상가 2층 · 새싹공략</div>
-<h1>3차 하청 공략팀,<small>사장님도 좀 쉬세요</small></h1>
-<p class="tag">지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요.</p>
-<p class="nums">등장인물 20명 · 상태창 수치 5종 · 엔딩 10종 · 여성향 헌터 오피스 로맨스</p>
-</header>
-<nav><a href="#world">가온</a><a href="#chain">하청 사슬</a><a href="#places">다니실 곳</a><a href="#people">등장인물</a><a href="#start">시작하는 법</a><a href="#stats">상태창</a><a href="#bond">관계의 변화</a><a href="#do">할 수 있는 일</a><a class="play off" aria-disabled="true">공개 예정</a></nav>
-<main>
-<section id="world"><h2>가온</h2>
-<p>던전이 생긴 지 열두 해. 던전은 경기도의 공단 도시 가온시에서 처음 열렸고 이제 전국에 있습니다. 던전 정리는 공사처럼 굴러갑니다. 나라가 발주하고, 큰 길드가 따내고, 일은 하청과 재하청으로 내려가며 단가가 깎입니다.</p>
-<p>당신은 그 맨 아래, 가온 3호 던전의 3차 하청 '새싹공략'의 사장입니다. 통장엔 구백만 원, 팀원은 셋, 사무실 현황판에는 '무사고 0일째'. 원청 입구의 현수막은 '무사고 3,650일'입니다. 그 차이가 어디서 오는지는 곧 알게 됩니다.</p>
-<p>팀원들은 지쳐 있습니다. 지친 사람은 이상한 버릇이 생기고, 끝내 사직서를 냅니다. 회사를 지키려면 사람을 쉬게 해야 하고, 마음도 쉬는 자리에서 열립니다.</p></section>
-<section id="chain"><h2>하청 사슬</h2>
-<table><tr><th>던전관리청</th><td>발주와 점검, 무사고 인증. 숨긴 사고를 찾는 감독관이 있습니다.</td></tr>
-<tr><th>청운 길드</th><td>가온 3호의 원청. 무사고 현판을 지키려고 공사 기한을 당깁니다.</td></tr>
-<tr><th>콜던</th><td>앱으로 작은 던전을 배차하는 플랫폼. 평점이 높을수록 콜이 많습니다.</td></tr>
-<tr><th>정도 길드</th><td>관리청 퇴직자들의 길드. 일은 골프장 점심 자리에서 정해집니다.</td></tr>
-<tr><th>한마음공략</th><td>2차 하청. 위에서 깎인 만큼 아래로 내려보냅니다.</td></tr>
-<tr><th>새싹공략</th><td>3차 하청, 당신의 회사. 연두 띠 안전모.</td></tr></table></section>
-<section id="places"><h2>다니실 곳</h2><ul class="places">
-<li><b>새싹공략 사무실</b> 산단 상가 2층. 책상 여덟, 팩스기, 현황판.</li>
-<li><b>가온 3호 입구</b> 옛 물류창고. 안전 게이트와 원청 현수막 '무사고 3,650일'. 아침 조회를 하는 자리.</li>
-<li><b>가온 3호 안</b> 바닥에 열린 굴. 받침목과 줄지은 작업등. 지금 일곱 층, 깊을수록 어둡고 좁습니다.</li>
-<li><b>함바집 옥자네</b> 입구 앞 컨테이너. 새벽 다섯 시에 열고, 외상이 됩니다.</li>
-<li><b>새벽 인력사무소</b> 산단 앞 골목. 봉고차와 연탄 난로, 새벽 네 시.</li>
-<li><b>가온불가마</b> 찜질방. 식혜와 양머리 수건. 하루를 접는 곳.</li>
-<li><b>마음쉼 상담센터</b> 상가 4층, 작은 창. 예약이 석 달 밀려 있습니다.</li>
-<li><b>청운 현장사무소</b> 입구 옆 컨테이너 2층. 공정표와 무사고 현판.</li>
-<li><b>한마음공략 사무실</b> 산단 북쪽 3층. 2차 하청의 책상과 서류 더미.</li>
-<li><b>던전관리청 가온사무소</b> 시청 옆 별관. 점검표와 서고.</li>
-<li><b>동네 콜 던전</b> 반지하, 지하주차장, 빈 상가에 생긴 작은 굴. 콜던 앱의 배차 현장.</li>
-<li><b>정도 골프연습장</b> 산단 언덕. 점심과 수의계약이 오가는 곳.</li></ul></section>
-<section id="people"><h2>등장인물</h2>
-<p>스무 명. 연애할 수 있는 사람은 남자 열하나입니다. 다들 처음엔 일로 다가오고, 마음은 함께 겪은 큰일과 쉬는 자리에서 한 칸씩 움직입니다. 팀원만이 아니라 사슬 위의 남자들도 있습니다.</p><div class="fac"><h3>새싹공략</h3><p class="fdesc">가온산업단지 상가 2층. 당신의 회사와 첫날 사무실의 세 사람.</p><div class="grid"><article class="person"><img class="pimg" src="images/people/ha-gyeongsuk.webp" alt="하경숙 인물 카드" loading="lazy" width="912" height="624"><div class="pname">하경숙<span class="age">43</span></div><div class="roman">HA GYEONGSUK</div><div class="role">사무장. 장부와 일당을 쥔 현실주의자</div><p class="q">“회식 한 번이면 승현 씨 일당 사흘이에요.”</p></article><article class="person"><img class="pimg" src="images/people/no-panseok.webp" alt="노판석 인물 카드" loading="lazy" width="912" height="624"><div class="pname">노판석<span class="age">54</span></div><div class="roman">NO PANSEOK</div><div class="role">현장 반장. 지난주 7층이 열리던 날 허리를 다쳤다</div><p class="q">“허리야 몇 주면 붙습니다. 공상으로 하세요.”</p></article><article class="person"><img class="pimg" src="images/people/ye-seunghyeon.webp" alt="예승현 인물 카드" loading="lazy" width="912" height="624"><div class="pname">예승현<span class="age">25</span></div><div class="roman">YE SEUNGHYEON</div><div class="role">석 달 된 신입 각성자. 멀리서 나는 작은 소리를 듣는다</div><p class="q">“괜찮아요, 진짜로요!”</p><span class="love">연애할 수 있는 남자</span></article></div></div><div class="fac"><h3>들어올 수 있는 사람들</h3><p class="fdesc">면접을 보러 오거나, 당신이 찾아가 데려올 수 있다.</p><div class="grid"><article class="person"><img class="pimg" src="images/people/o-mangeun.webp" alt="오만근 인물 카드" loading="lazy" width="912" height="624"><div class="pname">오만근<span class="age">48</span></div><div class="roman">O MANGEUN</div><div class="role">원년 각성자, 지금은 일용직</div><p class="q">“일당 삼십이면 나 혼자 한 층 해.”</p></article><article class="person"><img class="pimg" src="images/people/jo-sinu.webp" alt="조신우 인물 카드" loading="lazy" width="912" height="624"><div class="pname">조신우<span class="age">32</span></div><div class="roman">JO SINU</div><div class="role">명의만 빌려준 안전관리자. 서류상 첫 출근</div><p class="q">“그건 법 제31조에… 아니요, 들어가자는 말은 아니고요.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/mun-ichan.webp" alt="문이찬 인물 카드" loading="lazy" width="912" height="624"><div class="pname">문이찬<span class="age">29</span></div><div class="roman">MUN ICHAN</div><div class="role">콜던 파트너. 하루 콜 다섯의 속도 각성자</div><p class="q">“별 하나면 다음 주 배차 끊겨요.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/sin-myeonghwa.webp" alt="신명화 인물 카드" loading="lazy" width="912" height="624"><div class="pname">신명화<span class="age">40</span></div><div class="roman">SIN MYEONGHWA</div><div class="role">무속인 각성자. 고사 견적을 들고 온다</div><p class="q">“고사비는 원청이 내야지, 왜 3차가 내?”</p></article><article class="person"><img class="pimg" src="images/people/gong-jihyeok.webp" alt="공지혁 인물 카드" loading="lazy" width="912" height="624"><div class="pname">공지혁<span class="age">31</span></div><div class="roman">GONG JIHYEOK</div><div class="role">권고사직된 청운의 방패. 무릎이 나쁘다</div><p class="q">“청운 기준으로 투입 불가입니다. ……그래도 들어가시죠.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/u-jiho.webp" alt="우지호 인물 카드" loading="lazy" width="912" height="624"><div class="pname">우지호<span class="age">22</span></div><div class="roman">U JIHO</div><div class="role">휴학생 알바 짐꾼. 드론을 띄운다</div><p class="q">“사장님, 이거 산재 돼요? 안 되면 안 들어갈래요. 반만 농담이에요.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/heo-taejun.webp" alt="허태준 인물 카드" loading="lazy" width="912" height="624"><div class="pname">허태준<span class="age">33</span></div><div class="roman">HEO TAEJUN</div><div class="role">굴착기 기사. 장비 &#x27;곰이&#x27;와 함께 온다</div><p class="q">“벽 뚫는 건 십 분. 막는 건 하루.”</p><span class="love">연애할 수 있는 남자</span></article></div></div><div class="fac"><h3>사슬의 위</h3><p class="fdesc">원청과 2차, 그리고 점검 나오는 관리청.</p><div class="grid"><article class="person"><img class="pimg" src="images/people/gi-seongjae.webp" alt="기성재 인물 카드" loading="lazy" width="912" height="624"><div class="pname">기성재<span class="age">35</span></div><div class="roman">GI SEONGJAE</div><div class="role">청운 현장소장. 위에 깨지고 아래를 쪼는 사람</div><p class="q">“안전 제일. 근데 공사 기한은 지켜.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/byeon-myeongsu.webp" alt="변명수 인물 카드" loading="lazy" width="912" height="624"><div class="pname">변명수<span class="age">38</span></div><div class="roman">BYEON MYEONGSU</div><div class="role">한마음공략(2차) 부장. 단가 인하를 들고 온다</div><p class="q">“저도 위에서 이렇게 받아서요. 이번 달도… 네, 또요.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/yun-taegeon.webp" alt="윤태건 인물 카드" loading="lazy" width="912" height="624"><div class="pname">윤태건<span class="age">27</span></div><div class="roman">YUN TAEGEON</div><div class="role">청운의 광고 얼굴. 빛 칼날의 공략기술사</div><p class="q">“……그 방 들어가기 전에 다 끝나 있었어요. 매번요.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/chae-arin.webp" alt="채아린 인물 카드" loading="lazy" width="912" height="624"><div class="pname">채아린<span class="age">30</span></div><div class="roman">CHAE ARIN</div><div class="role">콜던 가온 운영매니저</div><p class="q">“배차는 시스템이 결정해요.”</p></article><article class="person"><img class="pimg" src="images/people/go-gwansu.webp" alt="고관수 인물 카드" loading="lazy" width="912" height="624"><div class="pname">고관수<span class="age">61</span></div><div class="roman">GO GWANSU</div><div class="role">정도 길드 상무, 전 관리청 국장</div><p class="q">“내가 청에 있을 때는 전화 한 통이었어.”</p></article><article class="person"><img class="pimg" src="images/people/myeong-gijun.webp" alt="명기준 인물 카드" loading="lazy" width="912" height="624"><div class="pname">명기준<span class="age">34</span></div><div class="roman">MYEONG GIJUN</div><div class="role">던전관리청 감독관. 접대는 밥 한 끼도 안 받는다</div><p class="q">“무사고 3,650일이요? 그럼 지난주 응급실 기록은 누구 거죠?”</p><span class="love">연애할 수 있는 남자</span></article></div></div><div class="fac"><h3>가온 사람들</h3><p class="fdesc">공단 도시를 다니면 만난다.</p><div class="grid"><article class="person"><img class="pimg" src="images/people/geum-okja.webp" alt="금옥자 인물 카드" loading="lazy" width="912" height="624"><div class="pname">금옥자<span class="age">47</span></div><div class="roman">GEUM OKJA</div><div class="role">함바집 옥자네 사장. 새벽 다섯 시에 연다</div><p class="q">“밥은. 먹고 들어가. 외상 돼.”</p></article><article class="person"><img class="pimg" src="images/people/yu-minseo.webp" alt="유민서 인물 카드" loading="lazy" width="912" height="624"><div class="pname">유민서<span class="age">37</span></div><div class="roman">YU MINSEO</div><div class="role">마음쉼 상담센터 상담사</div><p class="q">“오늘은 고치러 온 거 아니에요. 앉아 있다 가요.”</p></article><article class="person"><img class="pimg" src="images/people/pyo-daegil.webp" alt="표대길 인물 카드" loading="lazy" width="912" height="624"><div class="pname">표대길<span class="age">37</span></div><div class="roman">PYO DAEGIL</div><div class="role">대길공략(옆 3차) 사장. 계약은 길일에만</div><p class="q">“우리끼리 싸우면 위에서 웃지.”</p><span class="love">연애할 수 있는 남자</span></article><article class="person"><img class="pimg" src="images/people/choe-yunseul.webp" alt="최윤슬 인물 카드" loading="lazy" width="912" height="624"><div class="pname">최윤슬<span class="age">29</span></div><div class="roman">CHOE YUNSEUL</div><div class="role">탐사 매체 &#x27;현장바로&#x27; 기자</div><p class="q">“실명 안 나가요. 약속해요.”</p></article></div></div></section>
-<section id="start"><h2>시작하는 법</h2>
-<p>당신은 사장입니다. 성별은 자유예요(여자면 HL, 남자면 BL). 프롤로그 끝에 관리청 등록용 사장 신상 양식이 나옵니다. 한 번에 채워 보내면 그 내용이 당신의 캐릭터가 됩니다. 이름은 대화 프로필의 이름을 씁니다.</p>
-<div class="form">새싹공략 사장 신상 (관리청 등록용)
-나이 (이름은 프로필대로):
-각성 (능력 하나, 또는 비각성):
-자격:
-이전 일:
-가진 것 (물건 몇 가지):
-기술:
-사장이 된 까닭:</div>
-<p>시작 설정은 둘입니다. 본편 '새싹공략 사무실'과, 목표도 엔딩도 없이 가온의 누구로든 어디서든 시작하는 '자유 시나리오'. 새싹 사장이든 함바집 알바든 막 이사 온 사람이든 첫 입력에 적으면 됩니다.</p>
-<p>대사는 "큰따옴표", 행동은 *별표* 사이에 적어 주세요. 모델은 울트라챗 1.0, 최대 출력량 3배를 권장합니다. 답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요. 채팅방 메뉴에서 유저 사칭 방지를 켜 주세요. 회사가 망하면 일찍 끝나고, 나머지 엔딩은 100턴쯤부터 열립니다.</p></section>
-<section id="stats"><h2>상태창의 숫자</h2>
-<table><tr><th>잔고</th><td>만 원 단위. 일당과 밥값, 찜질방 값이 나가고 기성금이 들어옵니다. 0이 되면 일당을 못 줍니다.</td></tr>
-<tr><th>청운 · 콜던 · 정도</th><td>원청 셋이 당신의 회사를 얼마나 쓰고 싶어 하는지.</td></tr>
-<tr><th>공상</th><td>산재 신고 없이 회사 돈으로 덮은 사고의 수. 덮으면 원청의 무사고는 이어집니다.</td></tr></table>
-<h3>팀의 날씨</h3>
-<p>[팀] 줄의 날씨는 팀원의 마음이 얼마나 지쳤는지입니다. 하늘의 날씨가 아닙니다.</p>
-<table><tr><th>맑음</th><td>쉬어서 가볍다</td></tr><tr><th>흐림</th><td>조금 지쳤다</td></tr><tr><th>비</th><td>많이 지쳤다</td></tr><tr><th>폭풍</th><td>한계. 넘으면 버릇이 붙는다</td></tr></table></section>
-<section id="bond"><h2>관계의 변화</h2>
-<p>[인연] 줄의 이모지는 인물이 당신을 어떻게 생각하는지 나타냅니다. 처음엔 저마다 다른 칸에서 시작해, 큰일을 함께 겪거나 쉬는 자리에서 속을 나눌 때 한 칸씩 달라집니다. 연모와 사랑은 연애할 수 있는 남자 열하나에게만 열리고, 그 밖의 사람은 신뢰까지입니다.</p>
-<ul class="ladder"><li><span class="em">😡</span><span class="lb">적대</span></li><li><span class="em">😒</span><span class="lb">냉담</span></li><li><span class="em">🔒</span><span class="lb">경계</span></li><li><span class="em">🤔</span><span class="lb">탐색</span></li><li><span class="em">😐</span><span class="lb">중립</span></li><li><span class="em">🙂</span><span class="lb">호감</span></li><li><span class="em">🤝</span><span class="lb">신뢰</span></li><li><span class="em">😳</span><span class="lb">연모</span></li><li><span class="em">🥰</span><span class="lb">사랑</span></li></ul>
-<p class="key">🗝️ 이 사람은 당신에게 속사정을 털어놓았습니다.</p></section>
-<section id="do"><h2>할 수 있는 일</h2>
-<ul><li>사흘에 한 번 현장일에 1조(사장 포함 다섯)를 이끌고 들어가 층을 정리합니다. 철수는 당신이 정합니다.</li>
-<li>나머지 날엔 팀을 쉬게 하고, 사람을 뽑고, 원청과 관리청을 상대합니다.</li>
-<li>사고를 덮을지, 신고할지 정합니다.</li>
-<li>사직서를 낸 사람도 가온에 남습니다. 찾아가서 끝까지 들어 주면 돌아올 수 있습니다.</li>
-<li>원청과 다시 계약할 수도, 플랫폼이나 연줄로 갈 수도, 하청끼리 손을 잡을 수도, 한 사람과 함께 버티기로 약속할 수도 있습니다.</li></ul>
-<div class="enter"><a class="play off" aria-disabled="true">공개 예정</a></div></section>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3차 하청 공략팀, 무사고 0일째 · 가온산단 하청 일지</title>
+<meta name="description" content="깎인 단가로 버티는 맨 아래 던전 하청 경영. 던전이 생긴 지 열두 해 된 한국, 맨 아래 3차 하청 공략팀을 꾸리는 던전 하청 경영 블랙코미디.">
+<meta property="og:title" content="3차 하청 공략팀, 무사고 0일째">
+<meta property="og:description" content="깎인 단가로 버티는 맨 아래 던전 하청 경영">
+<meta property="og:image" content="https://quinnlee2001.github.io/subcontract/images/og.jpg?v=202612261525">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;700;900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/crack-site.css?v=202612261525">
+<link rel="stylesheet" href="assets/theme.css?v=202612261525">
+</head>
+<body>
+<div class="gate" id="gate" hidden><div class="gate-site">
+<div class="banner"><small>청운 길드 가온 3호 던전 정리 공사</small><b>무사고 3,650일</b></div>
+<div class="wb"><small>새싹공략</small><b>무사고 <span class="zero">0</span>일째</b></div>
+<div class="bar" aria-hidden="true"></div>
+<button type="button" class="go" id="goBtn">출입 명부에 이름 쓰기</button>
+<p class="fine">가상의 이야기를 소개하는 쪽입니다.</p>
+</div></div>
+<header class="topbar"><div class="wrap">
+<a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+<a class="brand" href="#top">3차 하청 공략팀, 무사고 0일째<small>가온산단 하청 일지</small></a>
+<nav class="toc" aria-label="차례"><a href="#world">가온산단</a><a href="#board">현판과 공상</a><a href="#factions">여덟 그룹</a><a href="#places">다니실 곳</a><a href="#people">등장인물</a><a href="#roles">시작하는 법</a><a href="#guide">이용 안내</a></nav>
+<a class="play" id="playTop" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="소개"><div class="wrap">
+<div>
+<div class="eyebrow">가온산단 3호 입구 현수막 · 던전 하청 경영 블랙코미디</div>
+<h1 class="title" id="ttl"><span class="tx">3차 하청 공략팀,<br><em>무사고 0일째</em></span><img class="logo" src="images/title-logo.webp?v=202612261525" alt="3차 하청 공략팀, 무사고 0일째" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()"></h1>
+<p class="one">깎인 단가로 버티는 맨 아래 던전 하청 경영</p>
+<p class="desc">던전이 생긴 지 열두 해. 굴을 내버려 두면 안의 것들이 산단으로 넘치고, 그래서 던전 정리도 공사처럼 발주가 납니다. 원청이 따고, 2차가 받고, 맨 아래 3차가 굴에 들어갑니다. 원청 현수막에는 &#x27;무사고 3,650일&#x27;, 당신 회사 현황판에는 &#x27;무사고 0일째&#x27;. 반장이 다친 밤, 팩스로 공상 처리 확인서가 들어옵니다.</p>
+<p class="narr">이야기는 작품 밖의 관찰자가 들려줍니다. 현장 곁에서 작업일보를 쓰듯 담담하게, 원청 보고서의 말과 굴 안의 현실이 어긋나는 자리를 꼼꼼히 적습니다.</p>
+<div class="btns"><a class="btn" href="#people">등장인물 서른 명 보기 ↓</a><a class="btn" href="#roles">시작하는 법</a></div>
+</div>
+<figure><img src="images/hero.webp?v=202612261525" alt="새싹공략 사무실의 밤, 장부를 품에 안은 사장 봉시은" width="832" height="1040"><figcaption><b>「무사고 3,650일」</b><span>그 숫자는 맨 아래에서 지켜집니다.</span></figcaption></figure>
+</div>
+<div class="strip"><div class="wrap"><div><b>30</b><span>등장인물</span></div><div><b>8</b><span>그룹</span></div><div><b>3</b><span>시작 설정</span></div><div><b>20</b><span>연애할 수 있는 여자</span></div></div></div>
+</section>
+
+<section class="sec" id="world"><div class="wrap">
+<div class="sec-head"><div><span class="idx">01 / GAON INDUSTRIAL</span><h2>가온산단<span class="dot">.</span></h2></div><p>12월, 경기도의 지어낸 공단 도시입니다.</p></div>
+<div class="cols" style="--n:2">
+<div class="prose lead">
+<p>던전이 생긴 지 열두 해 된 지금의 한국입니다. 경기도의 지어낸 공단 도시 가온시, 가온산업단지에 던전이 다섯 있습니다. 이백 명에 하나가 각성자이고, 능력은 대개 작습니다. 무거운 걸 받치거나, 작은 불꽃을 튀기거나, 굴 벽의 울림을 듣는 정도입니다. 큰 능력자는 원청 정규직이 되고, 나머지는 새벽 인력사무소 난로 앞에 섭니다.</p><p>굴은 층마다 정리해야 잠잠합니다. 내버려 두면 안의 것들이 위로 넘쳐 산단까지 올라옵니다. 그래서 던전 정리는 건설 공사처럼 굴러갑니다. 던전관리청이 발주하면 원청이 따내고, 서류만 지나가는 1차를 거쳐 2차, 3차로 내려갑니다. 단가는 단계마다 깎여 3차에 오면 원청 단가의 삼분의 일이고, 위험한 층일수록 아래로 내려옵니다.</p>
+<p class="callout">깊은 층은 공략기사 자격자가 명부에 있어야 들어갈 수 있습니다. 맨 아래 회사에는 공략기사가 없습니다. 그래서 이름을 빌립니다.</p>
+</div>
+<div class="prose">
+<h3>산단의 굴과 골목</h3>
+<table class="tbl"><tr><th>가온 3호</th><td>산단 남쪽 옛 물류창고 바닥에 열린 굴. 원청 청운 길드의 현장이고, 지금 7층을 정리하는 중입니다. 바닥이 몇 층인지는 청운도 모릅니다.</td></tr><tr><th>산단 골목</th><td>새벽 다섯 시에 여는 함바집, 밤새 식혜를 파는 찜질방, 현장 사람 상담센터, 새벽 인력사무소.</td></tr><tr><th>동네 콜 던전</th><td>반지하, 지하주차장, 폐상가에 생긴 작은 굴. 플랫폼 앱이 쉬는 날에도 콜을 보냅니다.</td></tr><tr><th>가온 6호</th><td>산단 언덕에 새 굴이 열린다는 소문. 원청들이 먼저 땅을 보려 합니다.</td></tr></table>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="board"><div class="wrap">
+<div class="sec-head"><div><span class="idx">02 / ZERO DAYS</span><h2>무사고 현판과 공상<span class="dot">.</span></h2></div><p>이 산단의 하청이 돌아가는 규칙 다섯입니다.</p></div>
+<div class="cols" style="--n:2"><div class="box tape"><span class="k">CHAIN</span><h3>사슬과 단가</h3><ul class="board"><li>관리청 → 원청 → 1차 → 2차 → 3차. 한 단계마다 &#x27;관리비&#x27;와 &#x27;안전관리비&#x27;가 떼어지고, 2차는 위에서 깎인 만큼 아래를 깎습니다.</li><li>단가 인하 통보는 늘 &quot;죄송합니다만&quot;으로 시작합니다.</li></ul></div><div class="box tape"><span class="k">THE BOARD</span><h3>무사고 현판</h3><ul class="board"><li>원청의 무사고 일수는 하청 사고가 서류에 오르면 0이 됩니다.</li><li>그래서 사고가 나면 산재로 신고하지 않고 회사 돈으로 치료비를 대고 덮는 &#x27;공상&#x27;이 관례입니다.</li><li>서명하면 현판은 이어지고, 다친 사람은 서류에서 사라집니다.</li></ul></div><div class="box tape"><span class="k">INSPECTION</span><h3>감독관이 찾습니다</h3><ul class="board"><li>던전관리청 감독관은 현판이 클수록 의심합니다.</li><li>응급실 기록과 일당 명부를 현장과 맞춰 봅니다.</li><li>덮은 것이 드러나면 벌금, 다음 달 협력업체 명단, 작업중지가 따라옵니다.</li></ul></div><div class="box tape"><span class="k">WEATHER</span><h3>사람의 날씨</h3><ul class="board"><li>현장 사람은 지칩니다.</li><li>팀원마다 ☀️ 맑음 → 🌥️ 흐림 → 🌧️ 비 → ⛈️ 폭풍. 폭풍을 넘으면 버릇이 하나 붙고, 버릇이 쌓이면 사직서를 냅니다.</li><li>밥, 찜질방, 상담, 회식, 연차로 쉬게 하는 것도 사장 일입니다.</li><li>쉼에는 돈과 날이 듭니다.</li></ul></div><div class="box tape"><span class="k">REPORT</span><h3>원청 보고서</h3><ul class="board"><li>상태창 맨 위에는 방금 일이 원청 보고서에 어떻게 적히는지 한 줄이 나옵니다.</li><li>굴이 무너져도 보고서는 &#x27;특이사항 없음&#x27;일 수 있습니다.</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="factions"><div class="wrap">
+<div class="sec-head"><div><span class="idx">03 / EIGHT CREWS</span><h2>여덟 그룹<span class="dot">.</span></h2></div><p>사슬의 위아래와 골목, 그리고 그룹 밖의 셋입니다.</p></div>
+<div class="cols" style="--n:3">
+<article class="box fac" style="--fc:#5f7f1c"><span class="k">3RD TIER · YOU</span><h3>새싹공략</h3><p class="ft">3차, 당신의 회사</p><p>산단 상가 2층, 책상 여덟 개. 다 같이 성히 퇴근하는 것이 바람입니다. 모레 7층에 들어갈 공략기사가 없습니다.</p><div class="more"><span class="muted">사람들 5</span><div class="who"><button type="button" data-p="sieun">봉시은</button><button type="button" data-p="gyeongmin">하경민</button><button type="button" data-p="seunghun">노승훈</button><button type="button" data-p="sodam">예소담</button><button type="button" data-p="yungyeong">허윤경</button></div></div></article>
+<article class="box fac" style="--fc:#2f4a7a"><span class="k">PRIME</span><h3>청운 길드</h3><p class="ft">원청, 재벌 계열</p><p>가온 3호의 원청. 무사고 현판과 연말 준공 사진에 목을 맵니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="seongjae">기성재</button><button type="button" data-p="gahui">연가희</button><button type="button" data-p="hayun">공하윤</button></div></div></article>
+<article class="box fac" style="--fc:#1f8a78"><span class="k">PLATFORM</span><h3>콜던</h3><p class="ft">원청, 앱 배차 플랫폼</p><p>동네 작은 굴을 &#x27;파트너&#x27;에게 배차합니다. 하청 팀원들을 쉬는 날 파트너로 등록시키고 싶어 합니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="arin">채아린</button><button type="button" data-p="ichan">문이찬</button><button type="button" data-p="jaehun">우재훈</button></div></div></article>
+<article class="box fac" style="--fc:#8a6a3a"><span class="k">OLD BOYS</span><h3>정도 길드</h3><p class="ft">원청, 관리청 출신이 세운 곳</p><p>산단 언덕 골프연습장이 거점. 계약 얘기는 늘 골프 약속으로 돌아갑니다. 가온 6호를 노립니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="gwansu">고관수</button><button type="button" data-p="jeongyeon">엄정연</button><button type="button" data-p="aram">함아람</button></div></div></article>
+<article class="box fac" style="--fc:#3a7aa8"><span class="k">2ND TIER</span><h3>한마음공략</h3><p class="ft">2차</p><p>청운 밑 2차. 3차 둘 가운데 하나를 잘라 단가를 맞추려 합니다. 평가표가 다음 달을 가릅니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="guman">송구만</button><button type="button" data-p="daol">방다올</button><button type="button" data-p="dohui">남도희</button></div></div></article>
+<article class="box fac" style="--fc:#b0342a"><span class="k">NEXT DOOR</span><h3>대길공략</h3><p class="ft">옆 3차</p><p>컨테이너 사무실의 옆 회사. 입찰에선 새싹보다 낮은 단가를 적을지 손을 잡을지 저울질하고, 굴에선 서로 등 뒤를 맡습니다. 계약은 손 없는 날에만 합니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="daegil">표대길</button><button type="button" data-p="myeonghwa">신명화</button><button type="button" data-p="haerim">육해림</button></div></div></article>
+<article class="box fac" style="--fc:#566a7a"><span class="k">REGULATOR</span><h3>던전관리청 가온사무소</h3><p class="ft">발주·점검</p><p>시청 옆 별관. 서류와 현장이 같은 날을 바랍니다. 3호 불시 점검을 준비합니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="soyun">명소윤</button><button type="button" data-p="hyeonseo">인현서</button><button type="button" data-p="gihyeon">국기현</button></div></div></article>
+<article class="box fac" style="--fc:#c4621a"><span class="k">THE ALLEY</span><h3>산단 골목</h3><p class="ft">쉬는 곳</p><p>함바집 옥자네, 찜질방 가온불가마, 상담센터 마음쉼, 인터넷 매체 현장바로, 새벽 인력사무소. 현장 사람이 성히 와서 밥 먹는 것이 바람이고, 청운의 직영 휴게동 계획을 막으려 합니다.</p><div class="more"><span class="muted">사람들 4</span><div class="who"><button type="button" data-p="dana">전단아</button><button type="button" data-p="minseo">유민서</button><button type="button" data-p="haesol">최해솔</button><button type="button" data-p="mangeun">오만근</button></div></div></article>
+<article class="box fac" style="--fc:#6a4a8a"><span class="k">FREELANCE</span><h3>프리랜서(떠돌이)</h3><p class="ft">그룹 밖</p><p>몸값을 두고 그룹들이 서로 데려가려 합니다.</p><div class="more"><span class="muted">사람들 3</span><div class="who"><button type="button" data-p="hyeju">진혜주</button><button type="button" data-p="nayun">차나윤</button><button type="button" data-p="yeongdal">도영달</button></div></div></article>
+</div>
+</div></section>
+
+<section class="sec" id="places"><div class="wrap">
+<div class="sec-head"><div><span class="idx">04 / AROUND THE SITE</span><h2>다니실 곳<span class="dot">.</span></h2></div><p>사무실에서 굴 안까지 일곱 곳입니다. 사람 이름을 누르면 그 사람이 보입니다.</p></div>
+<div class="ptabs" role="tablist" aria-label="장소">
+<button type="button" role="tab" data-place="office" aria-selected="true" aria-controls="pl-office"><small>당신의 회사</small>새싹공략 사무실</button>
+<button type="button" role="tab" data-place="gate" aria-selected="false" aria-controls="pl-gate"><small>원청의 현장</small>가온 3호 입구와 현장사무소</button>
+<button type="button" role="tab" data-place="inside" aria-selected="false" aria-controls="pl-inside"><small>굴 안</small>가온 3호 안</button>
+<button type="button" role="tab" data-place="chain" aria-selected="false" aria-controls="pl-chain"><small>사슬의 위</small>사슬의 사무실들</button>
+<button type="button" role="tab" data-place="alley" aria-selected="false" aria-controls="pl-alley"><small>쉬는 곳</small>산단 골목</button>
+<button type="button" role="tab" data-place="call" aria-selected="false" aria-controls="pl-call"><small>쉬는 날의 일감</small>동네 콜 던전</button>
+<button type="button" role="tab" data-place="hill" aria-selected="false" aria-controls="pl-hill"><small>산단 언덕</small>가온 6호 소문</button>
+</div>
+<div class="place" role="tabpanel" id="pl-office" data-place="office"><div><div class="area">당신의 회사</div><h3>새싹공략 사무실</h3><p>책상 여덟 개, 손으로 고치는 현황판, 종이가 자주 걸리는 팩스기.</p><p class="callout">관련 인물</p><div class="who"><button type="button" data-p="sieun">봉시은</button><button type="button" data-p="gyeongmin">하경민</button><button type="button" data-p="seunghun">노승훈</button><button type="button" data-p="sodam">예소담</button><button type="button" data-p="yungyeong">허윤경</button></div></div></div>
+<div class="place" role="tabpanel" id="pl-gate" data-place="gate"><div><div class="area">원청의 현장</div><h3>가온 3호 입구와 현장사무소</h3><p>안전 게이트와 출입 명부, 청운 현수막, 아침 조회(TBM) 자리. 입구 옆 컨테이너 2층이 청운 현장사무소(공정표, 무사고 현판, 준공까지 D-day).</p><p class="callout">관련 인물</p><div class="who"><button type="button" data-p="seongjae">기성재</button><button type="button" data-p="gahui">연가희</button><button type="button" data-p="hayun">공하윤</button></div></div></div>
+<div class="place" role="tabpanel" id="pl-inside" data-place="inside"><div><div class="area">굴 안</div><h3>가온 3호 안</h3><p>층마다 습한 굴, 줄지어 단 작업등과 받침목. 깊을수록 어둡고 좁고 공기가 나쁩니다. 괴물보다 무너짐과 가스가 무섭습니다.</p><p class="note">그 밖에 1조와 그날의 사람들.</p></div></div>
+<div class="place" role="tabpanel" id="pl-chain" data-place="chain"><div><div class="area">사슬의 위</div><h3>사슬의 사무실들</h3><p>관리청 별관의 서고와 점검표, 정도 골프연습장, 한마음 3층 사무실의 평가표, 콜던 공유오피스의 배차 지도, 대길 컨테이너의 빨간 달력.</p><p class="callout">관련 인물</p><div class="who"><button type="button" data-p="soyun">명소윤</button><button type="button" data-p="hyeonseo">인현서</button><button type="button" data-p="gihyeon">국기현</button><button type="button" data-p="gwansu">고관수</button><button type="button" data-p="jeongyeon">엄정연</button><button type="button" data-p="aram">함아람</button><button type="button" data-p="guman">송구만</button><button type="button" data-p="daol">방다올</button><button type="button" data-p="dohui">남도희</button><button type="button" data-p="arin">채아린</button><button type="button" data-p="ichan">문이찬</button><button type="button" data-p="jaehun">우재훈</button><button type="button" data-p="daegil">표대길</button><button type="button" data-p="myeonghwa">신명화</button><button type="button" data-p="haerim">육해림</button></div></div></div>
+<div class="place" role="tabpanel" id="pl-alley" data-place="alley"><div><div class="area">쉬는 곳</div><h3>산단 골목</h3><p>새벽 다섯 시 함바집, 밤새 여는 찜질방, 상담센터, 인터넷 매체 사무실, 인력사무소 난로.</p><p class="callout">관련 인물</p><div class="who"><button type="button" data-p="dana">전단아</button><button type="button" data-p="minseo">유민서</button><button type="button" data-p="haesol">최해솔</button><button type="button" data-p="mangeun">오만근</button></div></div></div>
+<div class="place" role="tabpanel" id="pl-call" data-place="call"><div><div class="area">쉬는 날의 일감</div><h3>동네 콜 던전</h3><p>반지하, 지하주차장, 폐상가의 작은 굴. 쉬는 날의 일감이자 팀원을 지치게 하는 곳.</p><p class="callout">관련 인물</p><div class="who"><button type="button" data-p="nayun">차나윤</button><button type="button" data-p="yeongdal">도영달</button></div><p class="note">그 밖에 콜던 파트너들.</p></div></div>
+<div class="place" role="tabpanel" id="pl-hill" data-place="hill"><div><div class="area">산단 언덕</div><h3>가온 6호 소문</h3><p>관리청 펜스 너머 새 굴 자리.</p><p class="callout">펜스 너머엔 아직 아무도 없습니다. 소문만 오갑니다.</p></div></div>
+
+</div></section>
+
+<section class="sec" id="people"><div class="wrap">
+<div class="sec-head"><div><span class="idx">05 / THE ROSTER</span><h2>등장인물<span class="dot">.</span></h2></div><p>서른 명, 모두 성인입니다. 연애할 수 있는 사람은 여자 스무 명이고, 남자 열 명은 동료와 맞수와 우두머리입니다.</p></div>
+<div class="tools"><div class="filters" role="group" aria-label="거르기"><button type="button" data-f="all" aria-pressed="true">전체<b>30</b></button>
+<button type="button" data-f="sprout" aria-pressed="false">새싹공략<b>5</b></button>
+<button type="button" data-f="cheongun" aria-pressed="false">청운 길드<b>3</b></button>
+<button type="button" data-f="calldun" aria-pressed="false">콜던<b>3</b></button>
+<button type="button" data-f="jeongdo" aria-pressed="false">정도 길드<b>3</b></button>
+<button type="button" data-f="hanmaeum" aria-pressed="false">한마음공략<b>3</b></button>
+<button type="button" data-f="daegil" aria-pressed="false">대길공략<b>3</b></button>
+<button type="button" data-f="office" aria-pressed="false">관리청<b>3</b></button>
+<button type="button" data-f="alley" aria-pressed="false">산단 골목<b>4</b></button>
+<button type="button" data-f="free" aria-pressed="false">프리랜서<b>3</b></button>
+</div>
+<label class="search"><span class="sr">이름·하는 일·특기로 찾기</span><input id="psearch" type="search" placeholder="이름, 하는 일, 특기로 찾기"><span class="count" id="pcount" aria-live="polite">30 / 30</span></label></div>
+<ul class="people"><li data-f="sprout" data-q="봉시은 새싹공략 사장 새싹공략 새싹공략 사무실, 산단 앞 인력사무소 장부 들고 사람 붙잡기 여 허당 사장 씩씩함 연두 작업 조끼"><button type="button" class="pcard" data-p="sieun" aria-haspopup="dialog"><span class="ph"><img src="images/people/sieun.webp?v=202612261525" alt="봉시은 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>봉시은</b><span class="tag" style="--tc:#5f7f1c">새싹공략</span></span><span class="role">사장 · 24세</span><span class="line">한 달 전 회사를 떠맡고 씩씩한 척하는 초보 사장입니다.</span></button></li>
+<li data-f="sprout" data-q="하경민 새싹공략 사무장 새싹공략 새싹공략 사무실 셈, 돈 구멍 메우기 여 까칠한 연상 깐깐함 검은 똑단발"><button type="button" class="pcard" data-p="gyeongmin" aria-haspopup="dialog"><span class="ph"><img src="images/people/gyeongmin.webp?v=202612261525" alt="하경민 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>하경민</b><span class="tag" style="--tc:#5f7f1c">새싹공략</span></span><span class="role">사무장 · 29세</span><span class="line">계산기를 든 현실주의자입니다.</span></button></li>
+<li data-f="sprout" data-q="노승훈 새싹공략 현장 반장 새싹공략 가온 시립병원, 가온 3호 7층 1조 각성 힘으로 받치기, 지보 남 노련한 부사관 무뚝뚝함 연두 띠 흰 안전모"><button type="button" class="pcard" data-p="seunghun" aria-haspopup="dialog"><span class="ph"><img src="images/people/seunghun.webp?v=202612261525" alt="노승훈 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>노승훈</b><span class="tag" style="--tc:#5f7f1c">새싹공략</span></span><span class="role">현장 반장 · 32세</span><span class="line">참고 버티는 젊은 고참입니다.</span></button></li>
+<li data-f="sprout" data-q="예소담 새싹공략 신입 각성자 새싹공략 새싹공략 사무실, 가온 3호 7층 1조 손전등만 한 빛을 내는 각성 여 햇살 직진 붙임성 밝은 갈색 높은 포니테일"><button type="button" class="pcard" data-p="sodam" aria-haspopup="dialog"><span class="ph"><img src="images/people/sodam.webp?v=202612261525" alt="예소담 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>예소담</b><span class="tag" style="--tc:#5f7f1c">새싹공략</span></span><span class="role">신입 각성자 · 21세</span><span class="line">사고를 본 뒤 더 밝아진 신입입니다.</span></button></li>
+<li data-f="sprout" data-q="허윤경 새싹공략 굴착기 기사 새싹공략 가온 3호 입구, 가온 3호 7층 1조 장비를 손발처럼 쓰는 기계 감응 여 철저한 전문가 과묵함 허리에 묶은 회색 정비복"><button type="button" class="pcard" data-p="yungyeong" aria-haspopup="dialog"><span class="ph"><img src="images/people/yungyeong.webp?v=202612261525" alt="허윤경 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>허윤경</b><span class="tag" style="--tc:#5f7f1c">새싹공략</span></span><span class="role">굴착기 기사 · 28세</span><span class="line">장비 할부를 진 과묵한 장인입니다.</span></button></li>
+<li data-f="cheongun" data-q="기성재 청운 길드 현장소장 청운 길드 청운 현장사무소, 가온 3호 입구 공정표, 본사 보고 남 사축 성급함 남색 점퍼와 넥타이"><button type="button" class="pcard" data-p="seongjae" aria-haspopup="dialog"><span class="ph"><img src="images/people/seongjae.webp?v=202612261525" alt="기성재 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>기성재</b><span class="tag" style="--tc:#2f4a7a">청운 길드</span></span><span class="role">현장소장 · 33세</span><span class="line">위에 깨지고 아래를 쪼는 젊은 소장입니다.</span></button></li>
+<li data-f="cheongun" data-q="연가희 청운 길드 공략기술사, 광고 얼굴 청운 길드 가온 3호 입구, 촬영이 잡힌 마지막 방 얼음 창 여 겉과 속의 갭 우아함 은백색 긴 생머리"><button type="button" class="pcard" data-p="gahui" aria-haspopup="dialog"><span class="ph"><img src="images/people/gahui.webp?v=202612261525" alt="연가희 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>연가희</b><span class="tag" style="--tc:#2f4a7a">청운 길드</span></span><span class="role">공략기술사, 광고 얼굴 · 23세</span><span class="line">하청이 정리한 마지막 방만 찍는 스타입니다.</span></button></li>
+<li data-f="cheongun" data-q="공하윤 청운 길드 방패, 공략기사 청운 길드 가온 3호 입구, 청운 현장사무소 단단해지는 각성, 방패 막기 여 회사 사무라이 자신만만 큰 사각 방패"><button type="button" class="pcard" data-p="hayun" aria-haspopup="dialog"><span class="ph"><img src="images/people/hayun.webp?v=202612261525" alt="공하윤 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>공하윤</b><span class="tag" style="--tc:#2f4a7a">청운 길드</span></span><span class="role">방패, 공략기사 · 28세</span><span class="line">구조조정 명단에 오른 엘리트입니다.</span></button></li>
+<li data-f="calldun" data-q="채아린 콜던 운영매니저 콜던 콜던 공유오피스 배차 지도와 공지문 여 웃는 가면 상냥함 민트 카디건"><button type="button" class="pcard" data-p="arin" aria-haspopup="dialog"><span class="ph"><img src="images/people/arin.webp?v=202612261525" alt="채아린 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>채아린</b><span class="tag" style="--tc:#1f8a78">콜던</span></span><span class="role">운영매니저 · 28세</span><span class="line">모든 말이 공지문인 매뉴얼 미소입니다.</span></button></li>
+<li data-f="calldun" data-q="문이찬 콜던 파트너 콜던 동네 콜 던전, 콜던 공유오피스 빠른 발, 콜 두 건 돌기 남 모범 노동자 싹싹함 민트 바람막이"><button type="button" class="pcard" data-p="ichan" aria-haspopup="dialog"><span class="ph"><img src="images/people/ichan.webp?v=202612261525" alt="문이찬 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>문이찬</b><span class="tag" style="--tc:#1f8a78">콜던</span></span><span class="role">파트너 · 27세</span><span class="line">쉬지 못하는 별점 4.98 파트너입니다.</span></button></li>
+<li data-f="calldun" data-q="우재훈 콜던 휴학생 파트너 콜던 동네 콜 던전, 콜던 공유오피스 휴대폰 충전만큼의 전기, 셈 남 까칠한 연하 깐족거림 헝클어진 검은 머리"><button type="button" class="pcard" data-p="jaehun" aria-haspopup="dialog"><span class="ph"><img src="images/people/jaehun.webp?v=202612261525" alt="우재훈 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>우재훈</b><span class="tag" style="--tc:#1f8a78">콜던</span></span><span class="role">휴학생 파트너 · 21세</span><span class="line">계산 빠른 막내입니다.</span></button></li>
+<li data-f="jeongdo" data-q="고관수 정도 길드 전무 정도 길드 정도 골프연습장 접대, 말 돌리기 남 망나니 공자 능글맞음 베이지 골프 니트"><button type="button" class="pcard" data-p="gwansu" aria-haspopup="dialog"><span class="ph"><img src="images/people/gwansu.webp?v=202612261525" alt="고관수 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>고관수</b><span class="tag" style="--tc:#8a6a3a">정도 길드</span></span><span class="role">전무 · 32세</span><span class="line">연줄로 자리에 앉은 전관 2세입니다.</span></button></li>
+<li data-f="jeongdo" data-q="엄정연 정도 길드 비서실장 정도 길드 정도 골프연습장 실무, 사람 재기 여 무뚝뚝한 보스 빈틈없음 베이지 치마 정장"><button type="button" class="pcard" data-p="jeongyeon" aria-haspopup="dialog"><span class="ph"><img src="images/people/jeongyeon.webp?v=202612261525" alt="엄정연 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>엄정연</b><span class="tag" style="--tc:#8a6a3a">정도 길드</span></span><span class="role">비서실장 · 30세</span><span class="line">전무의 그림자이자 냉철한 실세입니다.</span></button></li>
+<li data-f="jeongdo" data-q="함아람 정도 길드 현장팀장, 공략기사 정도 길드 정도 골프연습장, 가온 3호 입구 바람 칼 여 나만 싫어하는 라이벌 도도함 쪽빛 단발"><button type="button" class="pcard" data-p="aram" aria-haspopup="dialog"><span class="ph"><img src="images/people/aram.webp?v=202612261525" alt="함아람 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>함아람</b><span class="tag" style="--tc:#8a6a3a">정도 길드</span></span><span class="role">현장팀장, 공략기사 · 27세</span><span class="line">깨끗한 일만 맡는 자존심 센 맞수입니다.</span></button></li>
+<li data-f="hanmaeum" data-q="송구만 한마음공략 과장 한마음공략 한마음공략 사무실, 새싹공략 사무실 통보, 사과 남 예스맨 소심함 하늘색 점퍼"><button type="button" class="pcard" data-p="guman" aria-haspopup="dialog"><span class="ph"><img src="images/people/guman.webp?v=202612261525" alt="송구만 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>송구만</b><span class="tag" style="--tc:#3a7aa8">한마음공략</span></span><span class="role">과장 · 33세</span><span class="line">위를 가리키며 깎는, 미안해하는 가해자입니다.</span></button></li>
+<li data-f="hanmaeum" data-q="방다올 한마음공략 협력업체 평가 담당 한마음공략 한마음공략 사무실 평가표, 질문으로 받아치기 여 놀리는 능청 장난기 꿀빛 갈색 C컬 단발"><button type="button" class="pcard" data-p="daol" aria-haspopup="dialog"><span class="ph"><img src="images/people/daol.webp?v=202612261525" alt="방다올 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>방다올</b><span class="tag" style="--tc:#3a7aa8">한마음공략</span></span><span class="role">협력업체 평가 담당 · 30세</span><span class="line">웃는 얼굴로 점수를 매기는 사람입니다.</span></button></li>
+<li data-f="hanmaeum" data-q="남도희 한마음공략 현장관리 대리 한마음공략 가온 3호 입구, 새싹공략 사무실, 대길공략 컨테이너 현장 확인, 버티기 여 고생꾼 솔직함 하늘색 안전 조끼"><button type="button" class="pcard" data-p="dohui" aria-haspopup="dialog"><span class="ph"><img src="images/people/dohui.webp?v=202612261525" alt="남도희 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>남도희</b><span class="tag" style="--tc:#3a7aa8">한마음공략</span></span><span class="role">현장관리 대리 · 24세</span><span class="line">3차 현장을 돌다 지친 갑의 막내입니다.</span></button></li>
+<li data-f="daegil" data-q="표대길 대길공략 사장 대길공략 대길공략 컨테이너, 가온 3호 7층 셈, 길일 고르기 남 미신 많은 겁쟁이 사장 의리 빨간 작업 점퍼"><button type="button" class="pcard" data-p="daegil" aria-haspopup="dialog"><span class="ph"><img src="images/people/daegil.webp?v=202612261525" alt="표대길 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>표대길</b><span class="tag" style="--tc:#b0342a">대길공략</span></span><span class="role">사장 · 31세</span><span class="line">모든 계약을 길일에만 하는 소심한 동업자입니다.</span></button></li>
+<li data-f="daegil" data-q="신명화 대길공략 고사 무속인 각성자 대길공략 대길공략 컨테이너, 가온 3호 입구 소금으로 작은 결계 치기, 고사 여 표표함 능청 흰 저고리 위 빨간 누빔 조끼"><button type="button" class="pcard" data-p="myeonghwa" aria-haspopup="dialog"><span class="ph"><img src="images/people/myeonghwa.webp?v=202612261525" alt="신명화 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>신명화</b><span class="tag" style="--tc:#b0342a">대길공략</span></span><span class="role">고사 무속인 각성자 · 29세</span><span class="line">고사비 견적서를 든 능청스러운 젊은 무당입니다.</span></button></li>
+<li data-f="daegil" data-q="육해림 대길공략 불 각성자, 용접공 대길공략 대길공략 컨테이너, 가온 3호 7층 불꽃 각성, 용접 여 일진 욱함 붉은 주황 울프컷"><button type="button" class="pcard" data-p="haerim" aria-haspopup="dialog"><span class="ph"><img src="images/people/haerim.webp?v=202612261525" alt="육해림 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>육해림</b><span class="tag" style="--tc:#b0342a">대길공략</span></span><span class="role">불 각성자, 용접공 · 24세</span><span class="line">욱하는 직진파입니다.</span></button></li>
+<li data-f="office" data-q="명소윤 관리청 안전감독관 관리청 관리청 가온사무소, 가온 3호 입구 점검, 기록 맞추기 여 관리국 조사관 집요함 회청색 제복 재킷"><button type="button" class="pcard" data-p="soyun" aria-haspopup="dialog"><span class="ph"><img src="images/people/soyun.webp?v=202612261525" alt="명소윤 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>명소윤</b><span class="tag" style="--tc:#566a7a">관리청</span></span><span class="role">안전감독관 · 31세</span><span class="line">무사고 현판이 클수록 의심하는 집요한 감독관입니다.</span></button></li>
+<li data-f="office" data-q="인현서 관리청 신입 주무관 관리청 관리청 가온사무소, 점검 나간 현장 규정 외우기, 받아 적기 여 눈 맑은 이상가 성실함 회청색 조끼"><button type="button" class="pcard" data-p="hyeonseo" aria-haspopup="dialog"><span class="ph"><img src="images/people/hyeonseo.webp?v=202612261525" alt="인현서 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>인현서</b><span class="tag" style="--tc:#566a7a">관리청</span></span><span class="role">신입 주무관 · 23세</span><span class="line">규정집을 믿는 신참입니다.</span></button></li>
+<li data-f="office" data-q="국기현 관리청 계장 관리청 관리청 가온사무소 규정, 결재 미루기 남 막는 관료 온화함 검은 뿔테 안경"><button type="button" class="pcard" data-p="gihyeon" aria-haspopup="dialog"><span class="ph"><img src="images/people/gihyeon.webp?v=202612261525" alt="국기현 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>국기현</b><span class="tag" style="--tc:#566a7a">관리청</span></span><span class="role">계장 · 33세</span><span class="line">위의 압력을 감독관에게 전하는, 눈치 보는 중간 관리자입니다.</span></button></li>
+<li data-f="alley" data-q="전단아 함바집 &#x27;옥자네&#x27; 사장 산단 골목 옥자네, 3호 입구 앞 옥자네 분점 새벽밥, 외상 장부 여 츤데레 무뚝뚝함 흰 두건"><button type="button" class="pcard" data-p="dana" aria-haspopup="dialog"><span class="ph"><img src="images/people/dana.webp?v=202612261525" alt="전단아 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>전단아</b><span class="tag" style="--tc:#c4621a">산단 골목</span></span><span class="role">함바집 &#x27;옥자네&#x27; 사장 · 27세</span><span class="line">어머니 가게를 이은 입 무거운 단골집 주인입니다.</span></button></li>
+<li data-f="alley" data-q="유민서 상담센터 &#x27;마음쉼&#x27; 상담사 산단 골목 마음쉼, 가온불가마 상담, 지친 사람 알아보기 여 성녀 차분함 연갈색 한 갈래 땋음"><button type="button" class="pcard" data-p="minseo" aria-haspopup="dialog"><span class="ph"><img src="images/people/minseo.webp?v=202612261525" alt="유민서 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>유민서</b><span class="tag" style="--tc:#c4621a">산단 골목</span></span><span class="role">상담센터 &#x27;마음쉼&#x27; 상담사 · 30세</span><span class="line">예약이 석 달 밀린 지친 상담가입니다.</span></button></li>
+<li data-f="alley" data-q="최해솔 인터넷 매체 &#x27;현장바로&#x27; 기자 산단 골목 산단 골목, 가온 3호 입구 취재, 익명 지키기 여 껌딱지 기자 발랄함 밝은 금발 짧은 단발"><button type="button" class="pcard" data-p="haesol" aria-haspopup="dialog"><span class="ph"><img src="images/people/haesol.webp?v=202612261525" alt="최해솔 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>최해솔</b><span class="tag" style="--tc:#c4621a">산단 골목</span></span><span class="role">인터넷 매체 &#x27;현장바로&#x27; 기자 · 26세</span><span class="line">실명보다 익명 약속이 먼저인 기자입니다.</span></button></li>
+<li data-f="alley" data-q="오만근 원년 각성자, 일용직 산단 골목 산단 앞 인력사무소, 옥자네 굴 벽 울림 듣기 남 실력을 숨긴 강자 느긋함 묶은 검은 장발"><button type="button" class="pcard" data-p="mangeun" aria-haspopup="dialog"><span class="ph"><img src="images/people/mangeun.webp?v=202612261525" alt="오만근 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>오만근</b><span class="tag" style="--tc:#c4621a">산단 골목</span></span><span class="role">원년 각성자, 일용직 · 31세</span><span class="line">열두 해 전 열아홉에 첫 던전에서 각성한 1세대입니다.</span></button></li>
+<li data-f="free" data-q="진혜주 무소속 공략기사, 프리랜서 프리랜서 부르는 현장마다(일당제), 가온 3호 입구 몸을 잠깐 세게 하는 강화, 장검 여 외톨이 늑대 쿨함 등에 멘 장검"><button type="button" class="pcard" data-p="hyeju" aria-haspopup="dialog"><span class="ph"><img src="images/people/hyeju.webp?v=202612261525" alt="진혜주 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>진혜주</b><span class="tag" style="--tc:#6a4a8a">프리랜서</span></span><span class="role">무소속 공략기사, 프리랜서 · 26세</span><span class="line">원청 스카우트를 다 거절한 일당제 에이스입니다.</span></button></li>
+<li data-f="free" data-q="차나윤 던전 방송 &#x27;나윤TV&#x27; 헌터, 프리랜서 프리랜서 동네 콜 던전, 가온 3호 입구 카메라만 한 물건을 띄우는 각성, 방송 여 시끌벅적한 장사 과시 연분홍 긴 웨이브"><button type="button" class="pcard" data-p="nayun" aria-haspopup="dialog"><span class="ph"><img src="images/people/nayun.webp?v=202612261525" alt="차나윤 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>차나윤</b><span class="tag" style="--tc:#6a4a8a">프리랜서</span></span><span class="role">던전 방송 &#x27;나윤TV&#x27; 헌터, 프리랜서 · 23세</span><span class="line">조회수 나오는 층만 고르는, 카메라 앞에서만 용감한 방송인입니다.</span></button></li>
+<li data-f="free" data-q="도영달 무면허 헌터, 프리랜서 프리랜서 동네 콜 던전, 밤의 산단 골목 어둠 시야, 쇠지렛대 남 뒷수습꾼 냉소 탈색한 회색 짧은 머리"><button type="button" class="pcard" data-p="yeongdal" aria-haspopup="dialog"><span class="ph"><img src="images/people/yeongdal.webp?v=202612261525" alt="도영달 인물 그림" loading="lazy" width="1216" height="832"><span class="go" aria-hidden="true">↗</span></span><span class="nm"><b>도영달</b><span class="tag" style="--tc:#6a4a8a">프리랜서</span></span><span class="role">무면허 헌터, 프리랜서 · 29세</span><span class="line">불법 소형 던전을 밤에 현금으로 정리하는 법 밖의 실력자입니다.</span></button></li></ul>
+<p class="empty" id="pempty" hidden>찾는 사람이 없습니다.</p>
+<p class="note">카드를 누르면 자세히 보입니다. 봉시은은 일용직이나 자유 시나리오로 시작할 때만 나옵니다. 새싹공략 사장으로 시작하면 그 자리는 당신입니다.</p>
+</div></section>
+
+<section class="sec" id="roles"><div class="wrap">
+<div class="sec-head"><div><span class="idx">06 / HOW TO START</span><h2>시작하는 법<span class="dot">.</span></h2></div><p>시작 설정은 셋입니다. 첫 장면에 양식이 나오면 한 번에 채워 보내 주세요. 아래 기록은 채워 본 보기입니다.</p></div>
+<div class="cols" style="--n:3">
+<article class="box role-card"><div class="body"><span class="k">01 · OWNER</span><h3>새싹공략 사장으로 시작</h3><b>12월 3일 밤 아홉 시, 산단 상가 2층 사무실.</b><p>오늘부터 당신이 사장입니다. 팩스로 공상 처리 확인서가 들어오고, 병원의 반장은 서명하라고 문자를 보냅니다. 사무장 하경민이 장부를 밉니다. &quot;통장에 오백.&quot; 모레 7층에 들어갈 공략기사가 없습니다.</p><pre>나이: 32
+겉모습: 짧은 검은 머리, 다림질 자국이 남은 남색 점퍼
+각성: 비각성
+자격: 공략산업기사
+이전 일: 원청 공무팀 대리 다섯 해
+사장이 된 까닭: 퇴직금으로 망해 가던 새싹을 인수
+가진 것: 원청 공정 일정 사본, 노트북
+기술: 원청 서류 읽기</pre><p class="muted">*확인서를 집어 든다.* &quot;반장님 허리부터. 서명은 그다음이요.&quot;</p><p class="flow">사무실 → 병원 → 가온 3호</p><button type="button" class="linkbtn" data-goto-f="sprout">새싹공략의 사람들 만나기 ↗</button></div></article>
+<article class="box role-card"><div class="body"><span class="k">02 · DAY LABOR</span><h3>일용직 공략기사로 시작</h3><b>새벽 네 시, 산단 앞 인력사무소 난로 앞.</b><p>지난주에 딴 공략기사 자격증이 주머니에 있습니다. 콜던 앱이 첫 콜 보너스를 띄우고, 새싹공략 사장 봉시은이 장부를 들고 다가옵니다. 누군가 &quot;명의만 빌려줘도 삼십&quot;이라고 중얼거립니다.</p><pre>나이: 28
+겉모습: 넓은 어깨, 무릎이 해진 작업 바지
+각성과 능력: 작은 감각(손끝으로 벽 속 온기를 느낌)
+이전 일: 철거 현장 일용직 일곱 해
+가진 것: 헤드랜턴, 장갑 세 켤레
+기술: 철거 손질, 버티기</pre><p class="muted">*자격증을 꺼내 보인다.* &quot;일당 얼마요?&quot;</p><p class="flow">인력사무소 → 옥자네 → 가온 3호</p><button type="button" class="linkbtn" data-goto-f="alley">산단 골목의 사람들 만나기 ↗</button></div></article>
+<article class="box role-card"><div class="body"><span class="k">03 · FREE</span><h3>자유 시나리오</h3><b>이 산단의 누구로든, 어디서든.</b><p>목표도 엔딩도 없는 판입니다. 함바집 단골의 아침도, 콜던 파트너의 쉬는 날도, 관리청 신입의 첫 점검도 됩니다.</p><pre>나이: 35
+누구: 청운 공무팀 대리
+어디서: 아침 조회 직전, 가온 3호 입구
+각성: 비각성
+가진 것: 결재판
+기술: 보고서 쓰기</pre><p class="muted">*현수막 숫자를 올려다본다.* &quot;오늘도 무사고로 적어야겠지.&quot;</p><p class="flow">어디서든</p><button type="button" class="linkbtn" data-goto-f="cheongun">청운 길드의 사람들 만나기 ↗</button></div></article>
+</div>
+</div></section>
+
+<section class="sec" id="guide"><div class="wrap">
+<div class="sec-head"><div><span class="idx">07 / SITE NOTES</span><h2>이용 안내<span class="dot">.</span></h2></div><p>상태창부터 단축어까지 모았습니다.</p></div>
+
+<div class="manual"><header><span class="n">01</span><h3>상태창의 숫자</h3><p>숫자는 상태창의 [스탯] 줄에서만 셉니다. 달라진 값엔 까닭이 짧게 붙습니다.</p></header><div>
+<p style="margin-top:0"><b>새싹공략 사장</b>은 잔고 · 무사고 · 공상을 세고, 지금 층의 정리와 팀원의 날씨가 함께 적힙니다. 일용직으로 시작하면 잔고 대신 돈과 당신의 날씨, 콜던 파트너가 되면 별점이 붙습니다.</p>
+<div class="cols" style="--n:2;margin-top:1rem">
+<div class="box stat"><h4>잔고</h4><dl><dt>무엇</dt><dd>회사 통장(만원)</dd><dt>내려가는 일</dt><dd>하루 고정비, 투입날 일당, 공상 치료비, 장비, 쉼. 0 아래면 일당이 밀립니다</dd><dt>오르는 일</dt><dd>기성금(정리한 만큼, 다음 투입 아침), 콜</dd><dt>찍히는 꼴</dt><dd><code>잔고 480(-25일당)</code></dd></dl></div>
+<div class="box stat"><h4>무사고</h4><dl><dt>무엇</dt><dd>사고 없이 지난 날</dd><dt>내려가는 일</dt><dd>산재로 신고하거나 사고가 드러나면 0</dd><dt>오르는 일</dt><dd>하루가 지날 때마다. 공상으로 덮어도 이어집니다</dd><dt>찍히는 꼴</dt><dd><code>무사고 48일</code></dd></dl></div>
+<div class="box stat"><h4>공상</h4><dl><dt>무엇</dt><dd>덮은 사고의 수</dd><dt>내려가는 일</dt><dd>쌓이기만 합니다</dd><dt>오르는 일</dt><dd>사고를 회사 돈으로 덮을 때. 쌓일수록 감독관의 점검이 빨라집니다</dd><dt>찍히는 꼴</dt><dd><code>공상 1건</code></dd></dl></div>
+<div class="box stat"><h4>정리</h4><dl><dt>무엇</dt><dd>지금 층을 얼마나 치웠나</dd><dt>내려가는 일</dt><dd>—</dd><dt>오르는 일</dt><dd>투입마다 20~50%. 100%면 다음 층 공고</dd><dt>찍히는 꼴</dt><dd><code>가온 3호 7층(정리 35%)</code></dd></dl></div>
+<div class="box stat"><h4>팀의 날씨</h4><dl><dt>무엇</dt><dd>팀원마다 ☀️ 🌥️ 🌧️ ⛈️</dd><dt>내려가는 일</dt><dd>고된 투입, 다침, 단가 통보</dd><dt>오르는 일</dt><dd>밥, 찜질방, 상담, 회식, 연차</dd><dt>찍히는 꼴</dt><dd><code>예소담🌧️(버릇: 과한 웃음)</code></dd></dl></div>
+</div>
+</div></div>
+
+<div class="manual"><header><span class="n">02</span><h3>상태창</h3><p>응답마다 끝에 붙는 작업일보입니다.</p></header><div>
+<p style="margin-top:0">맨 윗줄에 며칠째, 몇 턴째, 몇 시 몇 분, 있는 곳. 그 아래로 곁에 있는 사람, 이 일이 원청 보고서에 적히는 한 줄, 다음 투입이 적히고, 선 아래로 당신의 기록과 소지품, 숫자, 팀, 인연이 이어집니다.</p>
+<pre class="code">[5일째｜23턴｜19:40｜옥자네]
+[곁]: 전단아｜허윤경
+[보고서]: 7층 정리 공정률 35%, 금일 특이사항 없음
+[다음 투입]: 가온 3호 7층(정리 35%)｜7일째 07:00｜그 밖 약속: 진혜주·몸값 답·6일째 밤
+━
+[신분]: 당신｜32｜새싹 사장｜비각성·공략산업기사｜원청 공무팀 대리, 인수｜원청 서류 읽기
+[소지]: 사무실 열쇠, 노트북, 원청 공정 일정 사본
+[스탯]: 잔고 455만원(-30회식)｜무사고 50일｜공상 1건
+[팀]: 하경민🌥️｜노승훈🌧️(입원)｜예소담🌧️(버릇: 과한 웃음)｜허윤경☀️
+[인연]: 하경민🙂｜허윤경😐｜전단아🤔｜진혜주🔒</pre>
+<p class="note">꾸며 낸 한 장면입니다.</p>
+</div></div>
+
+<div class="manual"><header><span class="n">03</span><h3>이런 답이 옵니다</h3><p>서술은 소설처럼 이어지고, 대사는 이름을 굵게 앞에 붙입니다.</p></header><div>
+<div class="reply">
+<p><em>12월 3일, 밤 아홉 시. 산단 상가 2층 새싹공략 사무실은 책상 여덟 개 가운데 하나만 불이 켜져 있었다. 사장 자리는 오늘부터 당신의 것이었다. 벽의 현황판에는 &#x27;무사고 0일째&#x27;. 숫자 옆에 지운 자국이 길었다.</em></p><p><em>팩스기가 덜컥거리며 종이 한 장을 뱉었다. 한마음공략의 &#x27;공상 처리 확인서&#x27;였다. 아래에 쪽지가 붙어 있었다.</em></p><p><b>하경민</b>｜&quot;사무장 하경민이에요. 숫자부터 보세요. 통장에 오백. 모레 일당 나가고, 기성금은 굴에서 정리한 만큼 들어와요. 근데 7층은 공략기사가 명부에 있어야 들어가요. 우리 회사엔 없고요. 그래서 그거 누가 구해요? 아, 그리고 한마음이 3차를 하나로 줄인다는 말이 돌아요.&quot;</p>
+</div>
+<p class="note">새싹공략 사장으로 시작한 첫 장면에서 가져왔습니다. 당신이 칠 때는 대사를 "큰따옴표", 행동을 *별표*로 적으면 됩니다.</p>
+</div></div>
+
+<div class="manual"><header><span class="n">04</span><h3>관계의 변화</h3><p>상태창의 [인연] 줄입니다.</p></header><div>
+<ul class="ladder" style="--n:9"><li><span>😡</span><small>적대</small></li><li><span>😒</span><small>냉담</small></li><li><span>🔒</span><small>경계</small></li><li><span>🤔</span><small>탐색</small></li><li><span>😐</span><small>중립</small></li><li><span>🙂</span><small>호감</small></li><li><span>🤝</span><small>신뢰</small></li><li><span>😳</span><small>연모</small></li><li><span>🥰</span><small>사랑</small></li></ul><div class="ladder-arrow"><span>← 멀어짐</span><span>가까워짐 →</span></div>
+<p class="keyline">이모지는 인물이 당신을 어떻게 생각하는지 나타냅니다. 처음엔 대체로 🔒 경계에서, 새싹 사람과 골목 사람은 🤔 탐색에서 시작합니다. 말을 나눈 사람만 상태창에 오릅니다.</p><p class="keyline">함께 위기를 넘기거나, 약속을 지키거나, 둘만의 순간을 지날 때 한 칸씩 가까워집니다. 한 사람에 하루 한 칸까지입니다. 말 몇 마디나 선물, 돈으로는 오르지 않습니다. 일당이나 계약으로 마음을 살 수도 없습니다.</p><p class="keyline">😳 연모와 🥰 사랑은 여자 스무 명과 열리고, 🥰는 서로 마음이 분명해진 뒤입니다. 남자 열 명은 동료, 맞수, 우두머리로 곁에 남습니다.</p><p class="keyline">🗝️ 이 사람은 당신에게 속사정을 털어놓았습니다.</p>
+</div></div>
+
+<div class="manual"><header><span class="n">05</span><h3>단축어</h3><p>채팅 칸에 그대로 치면 됩니다. 이야기는 잠깐 멈춥니다.</p></header><div><div class="cmds">
+<div class="cmd"><code>/현황판</code><span>새싹공략 사무실 현황판(무사고 일수, 팀원 날씨, 공상 장부, 다음 투입). 사장으로 시작했을 때만.</span><button type="button" data-copy="/현황판" aria-label="/현황판 복사">복사</button></div>
+<div class="cmd"><code>/단가표</code><span>지금 층의 단가가 관리청에서 3차까지 내려오며 깎이는 꼴.</span><button type="button" data-copy="/단가표" aria-label="/단가표 복사">복사</button></div>
+</div></div></div>
+
+<div class="manual"><header><span class="n">06</span><h3>할 수 있는 일</h3></header><div>
+<ul class="ticks"><li>사람 들이기: 인력사무소, 잘린 원청 직원, 콜던 파트너, 프리랜서의 하루치 몸값</li><li>자격 구하기: 이름 빌리기(불법이지만 흔함), 프리랜서 부르기, 팀원이 시험 보게 돕기</li><li>투입: 새벽 함바집 밥, 아침 조회, 1조로 굴에, 철수는 사장이</li><li>쉬게 하기: 끝까지 같이 먹는 밥, 찜질방, 상담, 회식, 연차, 고사</li><li>사슬 오르기: 사고 없이 층을 마치고 평가표를 지키면 언젠가 2차로. 옆 3차와 손잡기도</li><li>일용직이라면: 새싹의 일당, 명의 빌려주기, 콜던 파트너, 언젠가 제 팀</li><li>투입이나 큰일 뒤엔 한두 턴 쉬어 가는 장면</li></ul>
+</div></div>
+
+<div class="manual"><header><span class="n">07</span><h3>알아 두실 것</h3></header><div>
+<ul class="ticks"><li>정해진 줄거리와 엔딩은 없습니다. 그룹마다 바라는 것이 부딪쳐 일이 생깁니다.</li><li>다치는 일은 진짜지만 이름 있는 사람은 죽지 않습니다. 회사·기관·법·사고는 모두 지어낸 것입니다.</li><li>당신은 남자로 시작합니다. 첫 입력 양식을 한 번에 채워 보내면 그대로 당신의 기록이 됩니다. 대사는 &quot;큰따옴표&quot;, 행동은 *별표*로 적어 주세요.</li><li>권장 모드는 울트라챗 1.0, 최대 출력량은 3배입니다. 답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li><li>채팅방 메뉴에서 &#x27;유저 사칭 방지&#x27;를 켜 주세요.</li></ul>
+</div></div>
+
+</div></section>
+
+<section class="sec"><div class="wrap">
+<section class="enter"><div class="wrap">
+<h2>출입 명부에 이름 쓰기</h2>
+<p>차단기가 올라가고, 현수막 아래로 1조가 줄을 섭니다.</p>
+<a class="play" id="playBottom" aria-disabled="true" role="link"><span class="long">크랙에서 플레이 · </span>공개 예정</a>
+</div></section>
+</div></section>
 </main>
-<footer><p>금일 특이사항 없음. 사장 휴무 0일.</p>
-<p>지어낸 이야기입니다. 실제 회사, 사건, 인물, 법과는 관계없습니다. 등장인물은 전원 성인입니다.</p>
-<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p></footer>
+
+<footer class="foot"><div class="wrap">
+<p class="last">「금일 특이사항 없음.」</p>
+<p>이 사이트는 가상의 이야기를 소개합니다. 실제 회사, 기관, 법, 사건, 인물과는 관계없습니다. 등장인물은 전원 성인입니다.</p>
+<p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+<a class="top" href="#top">처음으로 ↑</a>
+</div></footer>
+
+<dialog class="pm" id="pm" aria-label="인물"></dialog>
+<script type="application/json" id="site-data">{"people": {"sieun": {"name": "봉시은", "role": "새싹공략 사장", "age": "24세", "sex": "여", "path": "새싹공략 / BONG SIEUN", "line": "한 달 전 회사를 떠맡고 씩씩한 척하는 초보 사장입니다.", "about": "시작 2·3에서 새싹 사장으로 나옵니다(당신이 새싹 사장으로 시작하면 나오지 않습니다). 대학을 마치자마자 다친 아버지의 회사를 물려받았습니다. 계획이 한 번씩 어긋나도 다음 날이면 장부를 들고 또 나옵니다. 모레 7층에 들어갈 공략기사를 찾아 새벽 인력사무소를 돕니다.", "chips": ["허당 사장", "씩씩함", "연두 작업 조끼"], "card": "images/people/sieun.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["gyeongmin", "아버지 때부터 장부를 쥔 사무장"], ["seunghun", "아버지와 회사를 세운 반장"], ["hyeju", "7층에 부를 수 있는 비싼 공략기사"]], "rows": [["있는 곳", "새싹공략 사무실, 산단 앞 인력사무소"], ["특기", "장부 들고 사람 붙잡기"], ["말투", "\"일당은 제대로 드릴게요. 정말이에요.\""], ["먼저 말을 거는 까닭", "7층 명부에 이름만이 아니라 함께 들어갈 공략기사가 필요해서요"]]}, "gyeongmin": {"name": "하경민", "role": "새싹공략 사무장", "age": "29세", "sex": "여", "path": "새싹공략 / HA GYEONGMIN", "line": "계산기를 든 현실주의자입니다.", "about": "시작 1에서 가장 먼저 만나는 얼굴입니다. 상고를 나와 새싹 경리로 들어온 지 열 해, 사무장이 된 지 세 해입니다. 통장과 외상, 일당 날짜를 혼자 쥐고 있어서, 잔소리가 먼저 나오고 손은 먼저 장부 구멍을 메웁니다.", "chips": ["까칠한 연상", "깐깐함", "검은 똑단발"], "card": "images/people/gyeongmin.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["seunghun", "전 사장 때부터 함께한 반장"], ["daegil", "단가를 두고 다투는 옆 회사 사장"], ["dana", "옥자네 외상 장부의 주인"]], "rows": [["있는 곳", "새싹공략 사무실"], ["특기", "셈, 돈 구멍 메우기"], ["말투", "\"그래서 그거 누가 내요?\""], ["먼저 말을 거는 까닭", "오늘 나갈 돈과 들어올 돈부터 사장에게 보여 줘야 해서요"]]}, "seunghun": {"name": "노승훈", "role": "새싹공략 현장 반장", "age": "32세", "sex": "남", "path": "새싹공략 / NO SEUNGHUN", "line": "참고 버티는 젊은 고참입니다.", "about": "스무 살부터 막일을 열두 해 했고, 새싹을 세울 때부터 있었습니다. 지난주 7층이 열리던 날 받침목을 혼자 받치다 허리를 다쳐 입원해 있습니다. 다쳐도 \"괜찮습니다\" 하고, 병상에서도 산재 신고 말고 공상 서류에 서명하라고 문자를 보냅니다.", "chips": ["노련한 부사관", "무뚝뚝함", "연두 띠 흰 안전모"], "card": "images/people/seunghun.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["gyeongmin", "오래 손발을 맞춘 사무장"], ["sodam", "다친 날을 곁에서 본 신입"], ["yungyeong", "같은 1조의 굴착기 기사"]], "rows": [["있는 곳", "가온 시립병원, 가온 3호 7층 1조"], ["특기", "각성 힘으로 받치기, 지보"], ["말투", "\"사장님, 서명하세요. 허리야 몇 주면 붙습니다.\""], ["먼저 말을 거는 까닭", "제 자리를 비워 두지 말고 1조를 들여보내라고 하려고요"]]}, "sodam": {"name": "예소담", "role": "새싹공략 신입 각성자", "age": "21세", "sex": "여", "path": "새싹공략 / YE SODAM", "line": "사고를 본 뒤 더 밝아진 신입입니다.", "about": "각성 판정을 받고 들어온 첫 직장에서 석 달째입니다. 반장이 다친 날을 보고 사흘을 나오지 않다가, 돌아와서는 더 크게 웃으며 굴에 먼저 들어가겠다고 나섭니다.", "chips": ["햇살 직진", "붙임성", "밝은 갈색 높은 포니테일"], "card": "images/people/sodam.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["seunghun", "다친 반장"], ["yungyeong", "말없이 챙겨 주는 선배"]], "rows": [["있는 곳", "새싹공략 사무실, 가온 3호 7층 1조"], ["특기", "손전등만 한 빛을 내는 각성"], ["말투", "\"제가 먼저 들어갈게요! 저 빛 나와요!\""], ["먼저 말을 거는 까닭", "오늘은 몇 시에 들어가는지 먼저 묻고 싶어서요"]]}, "yungyeong": {"name": "허윤경", "role": "새싹공략 굴착기 기사", "age": "28세", "sex": "여", "path": "새싹공략 / HEO YUNGYEONG", "line": "장비 할부를 진 과묵한 장인입니다.", "about": "굴착기를 몬 지 여섯 해, 할부는 셋째 해이고 장비째 새싹에 와 있습니다. 허술한 지보를 보면 말없이 장비를 세우고, 남이 장비에 손대는 것을 싫어합니다.", "chips": ["철저한 전문가", "과묵함", "허리에 묶은 회색 정비복"], "card": "images/people/yungyeong.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["seunghun", "같은 조의 반장"], ["sodam", "챙겨 주는 신입"]], "rows": [["있는 곳", "가온 3호 입구, 가온 3호 7층 1조"], ["특기", "장비를 손발처럼 쓰는 기계 감응"], ["말투", "\"만지지 마. 내 거야.\""], ["먼저 말을 거는 까닭", "굴에 들어가기 전에 지보 상태를 짚어 두려고요"]]}, "seongjae": {"name": "기성재", "role": "청운 길드 현장소장", "age": "33세", "sex": "남", "path": "청운 길드 / GI SEONGJAE", "line": "위에 깨지고 아래를 쪼는 젊은 소장입니다.", "about": "본사 공채 여덟 해 만에 처음 현장소장으로 내려왔습니다. 본사 전화에는 고개를 숙이고, 끊자마자 하청의 공기를 당깁니다. 연말 준공 사진에 목을 매고, 3호 앞에 직영 휴게동을 세우려 합니다.", "chips": ["사축", "성급함", "남색 점퍼와 넥타이"], "card": "images/people/seongjae.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gahui", "준공 사진의 얼굴"], ["guman", "공기를 내려보내는 2차 과장"], ["soyun", "현판을 의심하는 감독관"]], "rows": [["있는 곳", "청운 현장사무소, 가온 3호 입구"], ["특기", "공정표, 본사 보고"], ["말투", "\"네, 본부장님. 네, 바로요.\""], ["먼저 말을 거는 까닭", "7층 공정이 왜 밀렸는지 따지러 옵니다"]]}, "gahui": {"name": "연가희", "role": "청운 길드 공략기술사, 광고 얼굴", "age": "23세", "sex": "여", "path": "청운 길드 / YEON GAHUI", "line": "하청이 정리한 마지막 방만 찍는 스타입니다.", "about": "열아홉에 청운에 들어와 스물둘에 최연소 공략기술사가 됐습니다. 광고 촬영 앞에서는 완벽하고, 하청이 치운 방을 지날 때는 발소리를 줄입니다. 사석에서도 광고 문구 같은 말을 씁니다.", "chips": ["겉과 속의 갭", "우아함", "은백색 긴 생머리"], "card": "images/people/gahui.webp?v=202612261525", "bond": "🔒 경계", "ties": [["seongjae", "촬영을 잡는 소장"], ["hayun", "같은 청운의 방패"], ["nayun", "카메라를 두고 겨루는 방송 헌터"]], "rows": [["있는 곳", "가온 3호 입구, 촬영이 잡힌 마지막 방"], ["특기", "얼음 창"], ["말투", "\"안전한 공략, 청운이 함께합니다.\""], ["먼저 말을 거는 까닭", "촬영 전에 그 방을 누가 치웠는지 묻고 싶어서요"]]}, "hayun": {"name": "공하윤", "role": "청운 길드 방패, 공략기사", "age": "28세", "sex": "여", "path": "청운 길드 / GONG HAYUN", "line": "구조조정 명단에 오른 엘리트입니다.", "about": "청운 방패 일곱 해, 공략기사 네 해입니다. 명단에 제 이름이 오른 것을 보고도 청운 매뉴얼대로 섭니다. 잘리면 새싹이나 대길이 데려갈 수 있는 사람입니다.", "chips": ["회사 사무라이", "자신만만", "큰 사각 방패"], "card": "images/people/hayun.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gahui", "같은 청운의 스타"], ["seongjae", "명단을 쥔 소장"], ["aram", "청운 요청으로 3호에 들어오는 정도 팀장"]], "rows": [["있는 곳", "가온 3호 입구, 청운 현장사무소"], ["특기", "단단해지는 각성, 방패 막기"], ["말투", "\"저희 청운에선요.\""], ["먼저 말을 거는 까닭", "하청의 안전 수칙이 어디서 틀렸는지 짚어 주려고요"]]}, "arin": {"name": "채아린", "role": "콜던 운영매니저", "age": "28세", "sex": "여", "path": "콜던 / CHAE ARIN", "line": "모든 말이 공지문인 매뉴얼 미소입니다.", "about": "콜던이 생긴 둘째 해에 들어와 매니저로 세 해째입니다. 어떤 항의에도 웃으며 공지문으로 답하고, 같은 문장을 다른 말로 다시 보내 줍니다.", "chips": ["웃는 가면", "상냥함", "민트 카디건"], "card": "images/people/arin.webp?v=202612261525", "bond": "🔒 경계", "ties": [["ichan", "별점 높은 파트너"], ["jaehun", "산재를 묻는 파트너"], ["seongjae", "일감을 다투는 원청 소장"]], "rows": [["있는 곳", "콜던 공유오피스"], ["특기", "배차 지도와 공지문"], ["말투", "\"파트너님, 지금 등록하시면 첫 콜 보너스를 받으실 수 있어요.\""], ["먼저 말을 거는 까닭", "쉬는 날을 파트너 등록으로 채우자고 권하러요"]]}, "ichan": {"name": "문이찬", "role": "콜던 파트너", "age": "27세", "sex": "남", "path": "콜던 / MUN ICHAN", "line": "쉬지 못하는 별점 4.98 파트너입니다.", "about": "파트너 다섯 해, 그 별점을 지킨 지 세 해입니다. 쉬는 날에도 알림이 울리면 웃으며 뛰고, 별점 때문에 요령을 피울 때도 있습니다.", "chips": ["모범 노동자", "싹싹함", "민트 바람막이"], "card": "images/people/ichan.webp?v=202612261525", "bond": "🔒 경계", "ties": [["arin", "배차를 내리는 매니저"], ["jaehun", "같이 뛰는 막내 파트너"]], "rows": [["있는 곳", "동네 콜 던전, 콜던 공유오피스"], ["특기", "빠른 발, 콜 두 건 돌기"], ["말투", "\"별점 부탁드려요!\""], ["먼저 말을 거는 까닭", "같은 콜에 걸렸으니 빨리 끝내자고요"]]}, "jaehun": {"name": "우재훈", "role": "콜던 휴학생 파트너", "age": "21세", "sex": "남", "path": "콜던 / U JAEHUN", "line": "계산 빠른 막내입니다.", "about": "대학을 휴학한 지 한 해째이고, 등록금을 콜로 법니다. 윗사람 앞에서도 \"이거 산재 돼요?\"를 묻고, 보험 이야기를 꼬박꼬박 꺼냅니다.", "chips": ["까칠한 연하", "깐족거림", "헝클어진 검은 머리"], "card": "images/people/jaehun.webp?v=202612261525", "bond": "🔒 경계", "ties": [["ichan", "같은 콜의 선배 파트너"], ["arin", "답을 공지문으로 돌리는 매니저"]], "rows": [["있는 곳", "동네 콜 던전, 콜던 공유오피스"], ["특기", "휴대폰 충전만큼의 전기, 셈"], ["말투", "\"근데요, 이거 산재 돼요?\""], ["먼저 말을 거는 까닭", "일당과 보험이 어떻게 되는지 따져 보려고요"]]}, "gwansu": {"name": "고관수", "role": "정도 길드 전무", "age": "32세", "sex": "남", "path": "정도 길드 / GO GWANSU", "line": "연줄로 자리에 앉은 전관 2세입니다.", "about": "아버지가 정도 회장이고, 그 밑에서 전무로 두 해째입니다. 계약 얘기가 나오면 골프 약속으로 돌리고, 덕담을 섞어 느긋하게 말합니다.", "chips": ["망나니 공자", "능글맞음", "베이지 골프 니트"], "card": "images/people/gwansu.webp?v=202612261525", "bond": "🔒 경계", "ties": [["jeongyeon", "실무를 쥔 비서실장"], ["aram", "정도의 현장팀장"], ["seongjae", "같은 판을 노리는 청운 소장"]], "rows": [["있는 곳", "정도 골프연습장"], ["특기", "접대, 말 돌리기"], ["말투", "\"일 얘기는 공 좀 치고 하자고.\""], ["먼저 말을 거는 까닭", "6호 소문을 들고 올 만한 사람인지 보려고요"]]}, "jeongyeon": {"name": "엄정연", "role": "정도 길드 비서실장", "age": "30세", "sex": "여", "path": "정도 길드 / EOM JEONGYEON", "line": "전무의 그림자이자 냉철한 실세입니다.", "about": "정도가 생길 때부터 비서로 여덟 해를 일했습니다. 사람을 쓸모로 재고, 평가가 바뀌면 말 대신 일을 맡깁니다. 전무의 말은 늘 \"전무님께서는\"으로 옮깁니다.", "chips": ["무뚝뚝한 보스", "빈틈없음", "베이지 치마 정장"], "card": "images/people/jeongyeon.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gwansu", "모시는 전무"], ["aram", "현장을 맡긴 팀장"]], "rows": [["있는 곳", "정도 골프연습장"], ["특기", "실무, 사람 재기"], ["말투", "\"전무님께서는 다음 주가 좋겠다고 하십니다.\""], ["먼저 말을 거는 까닭", "전무가 던진 제안을 서류로 정리해 내밀려고요"]]}, "aram": {"name": "함아람", "role": "정도 길드 현장팀장, 공략기사", "age": "27세", "sex": "여", "path": "정도 길드 / HAM ARAM", "line": "깨끗한 일만 맡는 자존심 센 맞수입니다.", "about": "공략기사 세 해, 정도 현장팀장 한 해입니다. 명의 빌린 3차를 대놓고 깔보지만, 같은 층에서는 먼저 앞장섭니다. 청운의 요청으로 3호에 지원조로 가끔 들어옵니다.", "chips": ["나만 싫어하는 라이벌", "도도함", "쪽빛 단발"], "card": "images/people/aram.webp?v=202612261525", "bond": "🔒 경계", "ties": [["hyeju", "에이스 자리를 다투는 맞수"], ["jeongyeon", "일을 맡기는 비서실장"], ["hayun", "지원조로 함께 서는 청운 방패"]], "rows": [["있는 곳", "정도 골프연습장, 가온 3호 입구"], ["특기", "바람 칼"], ["말투", "\"명의 빌려서 들어온 데랑은 같이 안 서요.\""], ["먼저 말을 거는 까닭", "3차가 어디까지 해내는지 제 눈으로 보려고요"]]}, "guman": {"name": "송구만", "role": "한마음공략 과장", "age": "33세", "sex": "남", "path": "한마음공략 / SONG GUMAN", "line": "위를 가리키며 깎는, 미안해하는 가해자입니다.", "about": "한마음에서 아홉 해, 과장으로 두 해째입니다. \"죄송합니다만\" 하며 단가 인하 통보와 제 돈으로 산 커피를 같이 내밀고, 공상 확인서도 두 손으로 건넵니다.", "chips": ["예스맨", "소심함", "하늘색 점퍼"], "card": "images/people/guman.webp?v=202612261525", "bond": "🔒 경계", "ties": [["daol", "평가표를 매기는 담당"], ["dohui", "현장을 도는 대리"], ["seongjae", "위에서 내려누르는 원청 소장"]], "rows": [["있는 곳", "한마음공략 사무실, 새싹공략 사무실"], ["특기", "통보, 사과"], ["말투", "\"죄송합니다만, 위에서 정한 거라서요.\""], ["먼저 말을 거는 까닭", "확인서를 아직 못 받았다고 재촉하러요"]]}, "daol": {"name": "방다올", "role": "한마음공략 협력업체 평가 담당", "age": "30세", "sex": "여", "path": "한마음공략 / BANG DAOL", "line": "웃는 얼굴로 점수를 매기는 사람입니다.", "about": "협력업체 평가를 맡은 지 다섯 해입니다. 주마다 평가표를 매기고, 질문에는 질문으로 받으며 웃으면서 점수를 깎습니다.", "chips": ["놀리는 능청", "장난기", "꿀빛 갈색 C컬 단발"], "card": "images/people/daol.webp?v=202612261525", "bond": "🔒 경계", "ties": [["guman", "같은 한마음의 과장"], ["dohui", "현장 보고를 올리는 대리"], ["daegil", "같은 평가표에 오른 옆 3차 사장"]], "rows": [["있는 곳", "한마음공략 사무실"], ["특기", "평가표, 질문으로 받아치기"], ["말투", "\"어머, 그걸 저한테 물으세요? 그럼 몇 점 드릴까요?\""], ["먼저 말을 거는 까닭", "이번 주 평가 전에 새싹 사정을 떠보려고요"]]}, "dohui": {"name": "남도희", "role": "한마음공략 현장관리 대리", "age": "24세", "sex": "여", "path": "한마음공략 / NAM DOHUI", "line": "3차 현장을 돌다 지친 갑의 막내입니다.", "about": "한마음에 들어온 지 두 해, 3차 현장을 도는 것은 올해가 처음입니다. 위아래 욕을 다 먹으면서도 하루도 빼지 않고 현장에 나옵니다.", "chips": ["고생꾼", "솔직함", "하늘색 안전 조끼"], "card": "images/people/dohui.webp?v=202612261525", "bond": "🔒 경계", "ties": [["guman", "위의 과장"], ["daol", "보고를 받는 평가 담당"], ["daegil", "매일 들르는 옆 3차 사장"]], "rows": [["있는 곳", "가온 3호 입구, 새싹공략 사무실, 대길공략 컨테이너"], ["특기", "현장 확인, 버티기"], ["말투", "\"저도 위에서 시킨 거예요… 하아.\""], ["먼저 말을 거는 까닭", "오늘 현장 확인을 하러 나왔다가요"]]}, "daegil": {"name": "표대길", "role": "대길공략 사장", "age": "31세", "sex": "남", "path": "대길공략 / PYO DAEGIL", "line": "모든 계약을 길일에만 하는 소심한 동업자입니다.", "about": "청운 하청 팀장을 하다 서른에 독립했습니다. 입찰에서는 새싹 단가를 깎아 적고, 굴에서는 새싹의 등 뒤를 맡습니다. 컨테이너 빨간 달력에는 손 없는 날마다 동그라미가 있습니다.", "chips": ["미신 많은 겁쟁이 사장", "의리", "빨간 작업 점퍼"], "card": "images/people/daegil.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gyeongmin", "단가를 두고 다투는 새싹 사무장"], ["myeonghwa", "대길에 책상을 둔 무당"], ["haerim", "대길의 용접공"]], "rows": [["있는 곳", "대길공략 컨테이너, 가온 3호 7층"], ["특기", "셈, 길일 고르기"], ["말투", "\"오늘은 손 없는 날이라서요.\""], ["먼저 말을 거는 까닭", "단가를 같이 버틸지 떠보러요"]]}, "myeonghwa": {"name": "신명화", "role": "대길공략 고사 무속인 각성자", "age": "29세", "sex": "여", "path": "대길공략 / SIN MYEONGHWA", "line": "고사비 견적서를 든 능청스러운 젊은 무당입니다.", "about": "신내림을 받은 지 여덟 해, 현장 고사를 다닌 지 다섯 해입니다. 대길에 책상을 두고 다른 현장 고사도 받으며, 위험한 굴에는 먼저 소금을 칩니다.", "chips": ["표표함", "능청", "흰 저고리 위 빨간 누빔 조끼"], "card": "images/people/myeonghwa.webp?v=202612261525", "bond": "🔒 경계", "ties": [["daegil", "책상을 내준 사장"], ["haerim", "같은 대길의 용접공"]], "rows": [["있는 곳", "대길공략 컨테이너, 가온 3호 입구"], ["특기", "소금으로 작은 결계 치기, 고사"], ["말투", "\"고사 한 번 하시죠. 견적은 싸게 뽑아 드릴게.\""], ["먼저 말을 거는 까닭", "새싹 현장에 고사 견적을 흘리러요"]]}, "haerim": {"name": "육해림", "role": "대길공략 불 각성자, 용접공", "age": "24세", "sex": "여", "path": "대길공략 / YUK HAERIM", "line": "욱하는 직진파입니다.", "about": "공고를 나와 용접을 한 지 여섯 해입니다. 말이 먼저 험하고, 제 편이 당하면 불꽃부터 튀깁니다.", "chips": ["일진", "욱함", "붉은 주황 울프컷"], "card": "images/people/haerim.webp?v=202612261525", "bond": "🔒 경계", "ties": [["daegil", "대길의 사장"], ["myeonghwa", "같은 대길의 무당"]], "rows": [["있는 곳", "대길공략 컨테이너, 가온 3호 7층"], ["특기", "불꽃 각성, 용접"], ["말투", "\"뭘 봐. 할 말 있으면 해.\""], ["먼저 말을 거는 까닭", "대길 구역을 넘어온 새싹 사람에게 한마디 하려고요"]]}, "soyun": {"name": "명소윤", "role": "관리청 안전감독관", "age": "31세", "sex": "여", "path": "관리청 / MYEONG SOYUN", "line": "무사고 현판이 클수록 의심하는 집요한 감독관입니다.", "about": "공채 일곱 해, 감독관 네 해입니다. 응급실 기록과 일당 명부를 현장과 맞춰 공상을 찾고, 서류보다 사람을 먼저 캡니다. 접대는 받지 않습니다.", "chips": ["관리국 조사관", "집요함", "회청색 제복 재킷"], "card": "images/people/soyun.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gihyeon", "점검을 두고 맞서는 계장"], ["hyeonseo", "받아 적는 신입"], ["haesol", "현장을 쫓는 기자"]], "rows": [["있는 곳", "관리청 가온사무소, 가온 3호 입구"], ["특기", "점검, 기록 맞추기"], ["말투", "\"출입 명부, 일당 명부, 응급실 기록. 하나씩 볼게요.\""], ["먼저 말을 거는 까닭", "3호 하청 사정을 직접 들어 보려고요"]]}, "hyeonseo": {"name": "인현서", "role": "관리청 신입 주무관", "age": "23세", "sex": "여", "path": "관리청 / IN HYEONSEO", "line": "규정집을 믿는 신참입니다.", "about": "대학을 마치고 공채에 붙어 첫 달입니다. 규정이 지켜지는 세상을 믿고, 현장의 거짓말을 볼 때마다 처음처럼 놀라며 받아 적습니다.", "chips": ["눈 맑은 이상가", "성실함", "회청색 조끼"], "card": "images/people/hyeonseo.webp?v=202612261525", "bond": "🔒 경계", "ties": [["soyun", "따라다니는 감독관"], ["gihyeon", "결재를 받는 계장"]], "rows": [["있는 곳", "관리청 가온사무소, 점검 나간 현장"], ["특기", "규정 외우기, 받아 적기"], ["말투", "\"연수 때 배웠는데요, 이건 원래…\""], ["먼저 말을 거는 까닭", "점검표에 적을 것을 현장에서 직접 물어보려고요"]]}, "gihyeon": {"name": "국기현", "role": "관리청 계장", "age": "33세", "sex": "남", "path": "관리청 / GUK GIHYEON", "line": "위의 압력을 감독관에게 전하는, 눈치 보는 중간 관리자입니다.", "about": "공채 아홉 해, 계장 두 해입니다. 위의 전화 한 통이 오면 규정 뒤로 숨어 점검을 미룹니다. 하청이 내미는 돈은 받지 않습니다.", "chips": ["막는 관료", "온화함", "검은 뿔테 안경"], "card": "images/people/gihyeon.webp?v=202612261525", "bond": "🔒 경계", "ties": [["soyun", "점검을 두고 맞서는 감독관"], ["hyeonseo", "결재를 올리는 신입"]], "rows": [["있는 곳", "관리청 가온사무소"], ["특기", "규정, 결재 미루기"], ["말투", "\"그게, 규정상으로는 좀… 다음 주에 다시 보죠.\""], ["먼저 말을 거는 까닭", "점검 일정을 슬쩍 알아보러요"]]}, "dana": {"name": "전단아", "role": "함바집 '옥자네' 사장", "age": "27세", "sex": "여", "path": "산단 골목 / JEON DANA", "line": "어머니 가게를 이은 입 무거운 단골집 주인입니다.", "about": "열다섯부터 가게 일을 거들었고, 어머니 옥자에게서 가게를 물려받은 지 두 해입니다. 새벽 다섯 시에 문을 열고, 외상 장부에 팀마다 쪽을 둡니다. 밥을 툭 던지듯 더 퍼 주고, 들키면 남은 거라고 우깁니다.", "chips": ["츤데레", "무뚝뚝함", "흰 두건"], "card": "images/people/dana.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["gyeongmin", "외상을 갚는 사무장"], ["mangeun", "새벽마다 오는 단골"], ["minseo", "같은 골목의 상담사"]], "rows": [["있는 곳", "옥자네, 3호 입구 앞 옥자네 분점"], ["특기", "새벽밥, 외상 장부"], ["말투", "\"남은 거야. 먹어.\""], ["먼저 말을 거는 까닭", "새싹 외상 쪽이 얼마나 쌓였는지 알려 주려고요"]]}, "minseo": {"name": "유민서", "role": "상담센터 '마음쉼' 상담사", "age": "30세", "sex": "여", "path": "산단 골목 / YU MINSEO", "line": "예약이 석 달 밀린 지친 상담가입니다.", "about": "상담사 여섯 해, 각성자 전문으로 세 해입니다. 현장 사람은 저녁 틈새에 당일로 끼워 주고, 남의 부탁은 다 받으면서 제 쉬는 날을 물으면 당황합니다.", "chips": ["성녀", "차분함", "연갈색 한 갈래 땋음"], "card": "images/people/minseo.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["dana", "같은 골목의 함바집 사장"], ["haesol", "같은 골목의 기자"]], "rows": [["있는 곳", "마음쉼, 가온불가마"], ["특기", "상담, 지친 사람 알아보기"], ["말투", "\"괜찮아요, 천천히 말씀하세요.\""], ["먼저 말을 거는 까닭", "팀원 얼굴이 흐려 보여서 한번 들르라고 하려고요"]]}, "haesol": {"name": "최해솔", "role": "인터넷 매체 '현장바로' 기자", "age": "26세", "sex": "여", "path": "산단 골목 / CHOI HAESOL", "line": "실명보다 익명 약속이 먼저인 기자입니다.", "about": "언론사 인턴을 마치고 혼자 매체를 차린 지 두 해입니다. 현황판과 공상을 쫓아 취재원 곁에 붙어 다니지만, 증거가 없으면 쓰지 않습니다.", "chips": ["껌딱지 기자", "발랄함", "밝은 금발 짧은 단발"], "card": "images/people/haesol.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["soyun", "같은 것을 쫓는 감독관"], ["minseo", "같은 골목의 상담사"]], "rows": [["있는 곳", "산단 골목, 가온 3호 입구"], ["특기", "취재, 익명 지키기"], ["말투", "\"이름은 안 나가요. 약속할게요!\""], ["먼저 말을 거는 까닭", "새싹 현황판의 0을 취재하고 싶어서요"]]}, "mangeun": {"name": "오만근", "role": "원년 각성자, 일용직", "age": "31세", "sex": "남", "path": "산단 골목 / O MANGEUN", "line": "열두 해 전 열아홉에 첫 던전에서 각성한 1세대입니다.", "about": "원청 정규직을 마다하고 자격 시험도 보지 않은 채, 새벽마다 인력사무소에 나와 일당만 받습니다. 굴 벽에 귀를 대면 무너짐을 먼저 듣고, 일거리와 사람을 이어 줍니다.", "chips": ["실력을 숨긴 강자", "느긋함", "묶은 검은 장발"], "card": "images/people/mangeun.webp?v=202612261525", "bond": "🤔 탐색", "ties": [["dana", "새벽마다 들르는 함바집"], ["sieun", "새벽 인력사무소로 공략기사를 찾으러 오는 새싹 사장"], ["yeongdal", "같은 동네 굴 판의 무면허 헌터"]], "rows": [["있는 곳", "산단 앞 인력사무소, 옥자네"], ["특기", "굴 벽 울림 듣기"], ["말투", "\"오늘 일당 얼마야.\""], ["먼저 말을 거는 까닭", "난로 앞에서 새 얼굴을 보면 일당부터 묻습니다"]]}, "hyeju": {"name": "진혜주", "role": "무소속 공략기사, 프리랜서", "age": "26세", "sex": "여", "path": "프리랜서 / JIN HYEJU", "line": "원청 스카우트를 다 거절한 일당제 에이스입니다.", "about": "스물에 공략기사가 됐고, 원청 두 곳을 나와 프리랜서로 세 해째입니다. 값부터 부르고 하루치만 일하며, 값을 깎으면 오지 않지만 받은 값만큼은 끝까지 지킵니다. 새싹 7층에 필요한 바로 그 자격을 가졌습니다.", "chips": ["외톨이 늑대", "쿨함", "등에 멘 장검"], "card": "images/people/hyeju.webp?v=202612261525", "bond": "🔒 경계", "ties": [["aram", "에이스 자리를 다투는 정도 팀장"], ["sieun", "7층에 공략기사를 찾는 새싹 사장"]], "rows": [["있는 곳", "부르는 현장마다(일당제), 가온 3호 입구"], ["특기", "몸을 잠깐 세게 하는 강화, 장검"], ["말투", "\"하루 얼마. 깎으면 안 가.\""], ["먼저 말을 거는 까닭", "7층 일에 제 몸값을 부르러요"]]}, "nayun": {"name": "차나윤", "role": "던전 방송 '나윤TV' 헌터, 프리랜서", "age": "23세", "sex": "여", "path": "프리랜서 / CHA NAYUN", "line": "조회수 나오는 층만 고르는, 카메라 앞에서만 용감한 방송인입니다.", "about": "방송을 한 지 두 해, 구독자가 늘어 헌터로 뛴 지 한 해입니다. 카메라가 켜지면 앞장서고, 꺼지면 조회수부터 셉니다. 3호 7층을 찍고 싶어 하지만 청운은 현장이 방송에 나오는 것을 싫어합니다.", "chips": ["시끌벅적한 장사", "과시", "연분홍 긴 웨이브"], "card": "images/people/nayun.webp?v=202612261525", "bond": "🔒 경계", "ties": [["gahui", "카메라 앞의 청운 스타"], ["seongjae", "현장이 방송에 나오는 것을 싫어하는 청운 소장"]], "rows": [["있는 곳", "동네 콜 던전, 가온 3호 입구"], ["특기", "카메라만 한 물건을 띄우는 각성, 방송"], ["말투", "\"여러분~ 오늘은 진짜 위험한 데 왔어요!\""], ["먼저 말을 거는 까닭", "7층 촬영 허락을 받을 길을 찾고 있어서요"]]}, "yeongdal": {"name": "도영달", "role": "무면허 헌터, 프리랜서", "age": "29세", "sex": "남", "path": "프리랜서 / DO YEONGDAL", "line": "불법 소형 던전을 밤에 현금으로 정리하는 법 밖의 실력자입니다.", "about": "각성은 했지만 자격 시험에 떨어져 여섯 해째 무면허입니다. 원청도 콜던도 받지 않는 반지하 굴을 밤에 치우고 뒤처리까지 하며, 관리청이 그를 쫓습니다. 걸리기 전에 다시 시험을 보는 것이 지금 노리는 일입니다.", "chips": ["뒷수습꾼", "냉소", "탈색한 회색 짧은 머리"], "card": "images/people/yeongdal.webp?v=202612261525", "bond": "🔒 경계", "ties": [["mangeun", "동네 굴 의뢰가 오가는 1세대"], ["hyeju", "같은 프리랜서지만 길이 다른 에이스"]], "rows": [["있는 곳", "동네 콜 던전, 밤의 산단 골목"], ["특기", "어둠 시야, 쇠지렛대"], ["말투", "\"낮엔 너네 일, 밤엔 내 일.\""], ["먼저 말을 거는 까닭", "맞수로 볼지 동료로 쓸지 재 보려고요"]]}}}</script>
+<script src="assets/crack-site.js?v=202612261525"></script>
 <script>
-(function(){var b=document.getElementById('board'),g=document.getElementById('gate');
-function go(){b.classList.add('fall');setTimeout(function(){g.classList.add('gone');},1700);}
-document.getElementById('open').addEventListener('click',go);})();
+/* 공개하면 아래 따옴표 안에 크랙 작품 주소만 넣는다. 비어 있으면 '공개 예정'으로 둔다. */
+var CRACK_URL='';
+(function(){
+  if(!/^https:\/\/crack\.wrtn\.ai\//.test(CRACK_URL))return;
+  ['playTop','playBottom'].forEach(function(id){var a=document.getElementById(id);if(!a)return;a.removeAttribute('aria-disabled');a.removeAttribute('role');a.href=CRACK_URL;a.target='_blank';a.rel='noopener';a.innerHTML='크랙에서 플레이';});
+})();
+(function(){
+  var gate=document.getElementById('gate'),go=document.getElementById('goBtn');
+  var behind=document.querySelectorAll('header.topbar,main,footer');
+  function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
+  var saved=null;try{saved=sessionStorage.getItem('subcontract-in');}catch(e){}
+  if(saved===null&&location.hash.indexOf('#p-')!==0){lock(true);go.focus();}
+  go.addEventListener('click',function(){
+    try{sessionStorage.setItem('subcontract-in','1');}catch(e){}
+    go.disabled=true;gate.classList.add('open');
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function(){lock(false);},still?200:1000);
+  });
+})();
 </script>
-</body></html>
+</body>
+</html>
